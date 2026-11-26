@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+raw/
+raw_probe/
+logs/
+untitled folder/
+/articles.db
+/articles.db-*
+probe.db
+/annotation/phase1/snapshots/
+api.txt
+/annotation/phase1/site/dist/
+.vercel/

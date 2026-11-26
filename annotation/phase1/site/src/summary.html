@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Summaries</title><link rel="stylesheet" href="style.css"></head>
+<body><header></header><main>
+<h1 data-t="Per-source and per-model summaries">Per-source and per-model summaries</h1>
+<p class="muted small" id="note"></p>
+<div id="out"></div>
+</main>
+<script src="i18n.js"></script>
+<script src="common.js"></script>
+<script>
+nav("summary.html");
+applyLang();
+document.getElementById("note").textContent = LANG === "ar" ? t("score_note") : "Q2 score: strong_israeli −2, lean_israeli −1, neutral 0, lean_palestinian +1, strong_palestinian +2, averaged over labelled answers. Teacher labels only; no arbitration yet.";
+const SC = {strong_israeli: -2, lean_israeli: -1, neutral: 0, lean_palestinian: 1, strong_palestinian: 2};
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const pct = (n, d) => d ? `${Math.round(100 * n / d)}%` : "–";
+getJSON("data/items.json").then(items => {
+  const srcs = [...new Set(items.map(i => i.source))];
+  const rows = srcs.map(s => {
+    const its = items.filter(i => i.source === s);
+    const sc = its.flatMap(it => MODELS.map(m => SC[label(it, m, "q2_framing")]).filter(v => v !== undefined));
+    const rel = its.filter(it => MODELS.filter(m => ["relevant", "partly_relevant"].includes(label(it, m, "q0_relevance"))).length >= 3).length;
+    return {s, n: its.length, rel, score: mean(sc), un: QS.map(q => its.filter(it => it.pattern[q] === "unanimous").length),
+            opp: its.filter(it => it.opposite.q1_interest || it.opposite.q2_framing).length,
+            per: MODELS.map(m => mean(its.map(it => SC[label(it, m, "q2_framing")]).filter(v => v !== undefined)))};
+  }).sort((a, b) => (a.score ?? 0) - (b.score ?? 0));
+  // diverging bar chart, one row per source
+  const W = 640, rh = 18, mid = 360, sx = 120, H = rows.length * rh + 30;
+  let g = `<line x1="${mid}" x2="${mid}" y1="0" y2="${H - 20}" stroke="#8a8984"/>`;
+  rows.forEach((r, i) => {
+    const y = i * rh + 4, v = r.score ?? 0, w = Math.abs(v) * sx, x = v < 0 ? mid - w : mid;
+    g += `<text x="${mid - 250}" y="${y + 11}" style="fill:#0b0b0b">${esc(r.s)}</text>`;
+    g += `<rect x="${x}" y="${y}" width="${Math.max(w, 1)}" height="${rh - 4}" rx="3" fill="${v < 0 ? "#2a78d6" : "#eb6834"}"><title>${esc(r.s)}: ${v.toFixed(2)} (n=${r.n})</title></rect>`;
+    g += `<text x="${v < 0 ? x - 4 : x + w + 4}" y="${y + 11}" text-anchor="${v < 0 ? "end" : "start"}">${v.toFixed(2)}</text>`;
+  });
+  g += `<text x="${mid - sx * 2}" y="${H - 6}">${t("−2 Israeli-sympathetic")}</text><text x="${mid + sx * 2}" y="${H - 6}" text-anchor="end">${t("+2 Palestinian-sympathetic")}</text>`;
+  let h = `<h2>${t("Mean Q2 framing score by source (all 4 models)")}</h2><svg class="chart" dir="ltr" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">${g}</svg>`;
+  h += `<h2>${t("Per source")}</h2>` + table(["source", "items", "relevant (≥3 models)", "Q0 unanimous", "Q1 unanimous", "Q2 unanimous", "opposite sides (Q1/Q2)", "mean Q2 score", ...MODELS.map(m => `Q2 ${m}`)],
+    rows.map(r => [r.s, r.n, r.rel, pct(r.un[0], r.n), pct(r.un[1], r.n), pct(r.un[2], r.n), r.opp, r.score?.toFixed(2) ?? "–", ...r.per.map(v => v?.toFixed(2) ?? "–")]));
+  // per model
+  const mrows = MODELS.map(m => {
+    const lab = items.map(it => label(it, m, "q2_framing")).filter(l => l in SC);
+    const agree = MODELS.filter(o => o !== m).map(o => pct(items.filter(it => label(it, m, "q2_framing") === label(it, o, "q2_framing")).length, items.length));
+    return [MNAME[m], items.filter(it => !it.models[m].missing).length, items.filter(it => ["relevant", "partly_relevant"].includes(label(it, m, "q0_relevance"))).length,
+            ...["palestinian_side", "israeli_side", "neutral"].map(l => items.filter(it => label(it, m, "q1_interest") === l).length),
+            mean(lab.map(l => SC[l]))?.toFixed(2) ?? "–", items.filter(it => label(it, m, "q2_confidence") === "high").length, agree.join(" / ")];
+  });
+  h += `<h2>${t("Per model")}</h2>` + table(["model", "valid", "Q0 relevant/partly", "Q1 palestinian_side", "Q1 israeli_side", "Q1 neutral", "mean Q2 score", "Q2 high confidence", "Q2 same label as the other 3 (in order)"], mrows);
+  document.getElementById("out").innerHTML = h;
+});
+</script></body></html>

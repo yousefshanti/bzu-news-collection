@@ -1,0 +1,16 @@
+{
+ "n": 150,
+ "seed": 20231008,
+ "buckets": {
+  "opposite_sides": 30,
+  "3-vs-1": 40,
+  "2-vs-2_or_more": 40,
+  "all_unanimous": 40
+ },
+ "sources": 35,
+ "per_source_min_max": [
+  3,
+  5
+ ],
+ "excluded": 6
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body><header></header><main>
+<h1 data-t="Dashboard">Dashboard</h1>
+<div id="tiles" class="tiles"></div>
+<div id="out"></div>
+</main>
+<script src="i18n.js"></script>
+<script src="common.js"></script>
+<script>
+nav("dashboard.html");
+applyLang();
+const Q2 = ["strong_israeli", "lean_israeli", "neutral", "lean_palestinian", "strong_palestinian"];
+// diverging: two hues + neutral gray midpoint
+const DIV = {strong_israeli: "#1f5fae", lean_israeli: "#8bb4e8", neutral: "#b9b8b2", lean_palestinian: "#f2a27f", strong_palestinian: "#c4471b"};
+const n = (x, d = 2) => x == null ? "–" : x.toFixed(d);
+// sequential blue for heatmap cells (one hue, light -> dark)
+const seq = v => { const a = [233, 241, 251], b = [26, 82, 150], k = Math.max(0, Math.min(1, v)); return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * k)).join(",")})`; };
+
+Promise.all([getJSON("data/report.json"), getJSON("data/items.json")]).then(([R, items]) => {
+  const S = R.stats, A = S.arbitration;
+  const valid = items.reduce((s, it) => s + MODELS.filter(m => !it.models[m].missing).length, 0);
+  const tile = (v, l, sub = "") => `<div class="tile"><div class="tv">${v}</div><div class="tl">${t(l)}</div>${sub ? `<div class="ts">${sub}</div>` : ""}</div>`;
+  document.getElementById("tiles").innerHTML =
+    tile(items.length, "Articles") + tile(new Set(items.map(i => i.source)).size, "Sources") + tile(MODELS.length, "Teacher models") +
+    tile(valid.toLocaleString(), "Valid answers", `${t("of")} ${(items.length * MODELS.length).toLocaleString()}`) +
+    tile(`$${n(R.spent)}`, "Spent so far", `${t("cap")} $${n(R.cap)}`) +
+    tile(`${Math.round(100 * A.any / A.items)}%`, "Arbitration candidates", `${A.any} / ${A.items}`) +
+    tile(n(S.kappa["q2_framing"].fleiss), "Fleiss κ, Q2 framing", `${t("3-class")}: ${n(S.kappa["q2_framing (3-class collapsed)"].fleiss)}`);
+
+  let h = "";
+  // 1. kappa by question
+  const views = Object.keys(S.kappa), kname = v => v.startsWith("q2_framing (") ? "q2_3class" : v;
+  const kd = {fleiss: {}, cohen: {}};
+  views.forEach(v => { kd.fleiss[kname(v)] = +n(S.kappa[v].fleiss, 3); kd.cohen[kname(v)] = +n(S.kappa[v].cohen_mean, 3); });
+  h += `<section class="panel"><h2>${t("Agreement (kappa) by question")}</h2>
+    <div class="legend"><span><span class="sw" style="background:#2a78d6"></span> ${t("Fleiss' kappa")}</span><span><span class="sw" style="background:#eb6834"></span> ${t("mean pairwise Cohen")}</span></div>
+    ${groupedBars(views.map(kname), ["fleiss", "cohen"], kd, {fmt: v => (+v).toFixed(2), color: s => s === "fleiss" ? "#2a78d6" : "#eb6834"})}
+    <p class="small muted">${t("kappa_note")}</p>
+    ${table(["question", "Fleiss' kappa", "mean pairwise Cohen", "linear-weighted", "quadratic-weighted"], views.map(v => [tl(kname(v)), n(S.kappa[v].fleiss, 3), n(S.kappa[v].cohen_mean, 3), n(S.kappa[v].linear, 3), n(S.kappa[v].quadratic, 3)]))}</section>`;
+
+  // 2. unanimity
+  const pq = [...QS, "q2_3class"], ud = {items: {}};
+  pq.forEach(q => ud.items[q] = Math.round(100 * items.filter(it => it.pattern[q] === "unanimous").length / items.length));
+  h += `<section class="panel"><h2>${t("All 4 models agree (%)")}</h2>${groupedBars(pq, ["items"], ud, {fmt: v => v + "%", color: () => "#2a78d6"})}</section>`;
+
+  // 3. Q2 distribution per model (100% stacked, diverging)
+  let bars = "";
+  MODELS.forEach((m, r) => {
+    const c = Object.fromEntries(Q2.map(l => [l, items.filter(it => label(it, m, "q2_framing") === l).length]));
+    const tot = Q2.reduce((s, l) => s + c[l], 0) || 1; let x = 150;
+    bars += `<text x="0" y="${r * 30 + 17}" style="fill:#0b0b0b">${esc(MNAME[m])}</text>`;
+    Q2.forEach(l => { const w = 460 * c[l] / tot; if (w > 0) bars += `<rect x="${x}" y="${r * 30 + 4}" width="${Math.max(w - 2, 0.5)}" height="20" rx="3" fill="${DIV[l]}"><title>${esc(MNAME[m])} · ${esc(tl(l))}: ${c[l]} (${Math.round(100 * c[l] / tot)}%)</title></rect>` + (w > 34 ? `<text x="${x + w / 2}" y="${r * 30 + 18}" text-anchor="middle" style="fill:#0b0b0b">${Math.round(100 * c[l] / tot)}%</text>` : ""); x += w; });
+  });
+  h += `<section class="panel"><h2>${t("Q2 framing labels per model")}</h2>
+    <div class="legend">${Q2.map(l => `<span><span class="sw" style="background:${DIV[l]}"></span> ${esc(tl(l))}</span>`).join("")}</div>
+    <svg class="chart" dir="ltr" viewBox="0 0 620 ${MODELS.length * 30 + 6}" width="100%" style="max-width:620px">${bars}</svg>
+    <p class="small muted">${t("q2dist_note")}</p></section>`;
+
+  // 4. pairwise heatmap (Q2 5-class Cohen's kappa)
+  const hv = (x, y) => x === y ? 1 : (S.pairwise[`${x}|${y}`] || S.pairwise[`${y}|${x}`])["q2_framing"].kappa;
+  let hm = "", cw = 96;
+  MODELS.forEach((y, r) => {
+    hm += `<text x="0" y="${r * 34 + 58}" style="fill:#0b0b0b">${esc(MNAME[y])}</text>`;
+    MODELS.forEach((x, c) => { const v = hv(x, y), X = 150 + c * cw, Y = r * 34 + 36;
+      hm += `<rect x="${X}" y="${Y}" width="${cw - 2}" height="32" rx="3" fill="${x === y ? "#efeee9" : seq(v)}"><title>${esc(MNAME[x])} × ${esc(MNAME[y])}: κ ${n(v, 3)}</title></rect>
+             <text x="${X + cw / 2}" y="${Y + 21}" text-anchor="middle" style="fill:${v > 0.55 && x !== y ? "#fff" : "#0b0b0b"}">${x === y ? "—" : n(v)}</text>`; });
+  });
+  MODELS.forEach((x, c) => hm += `<text x="${150 + c * cw + cw / 2}" y="24" text-anchor="middle" style="fill:#0b0b0b">${esc(MNAME[x].split(" ")[0])}</text>`);
+  h += `<section class="panel"><h2>${t("Pairwise Cohen's kappa, Q2 (5 classes)")}</h2><svg class="chart" dir="ltr" viewBox="0 0 540 ${MODELS.length * 34 + 40}" width="100%" style="max-width:540px">${hm}</svg></section>`;
+
+  // 5. arbitration breakdown
+  const ad = {items: {[t("any question")]: A.any, [t("Q0 or Q1")]: A.q0_or_q1, [tl("q2_framing")]: A.q2, [tl("2-vs-2")]: A.tie_2v2, [tl("opposite")]: A.opposite}};
+  h += `<section class="panel"><h2>${t("Arbitration candidates (deferred)")}</h2>${groupedBars(Object.keys(ad.items), ["items"], ad, {color: () => "#eb6834"})}
+    <p class="small muted">${t("arb_note")}</p></section>`;
+
+  // 6. cost + tokens per model (main run)
+  const cd = {cost: {}};
+  MODELS.forEach(m => cd.cost[MNAME[m].split(" ")[0]] = +(R.cost[`${m}|main`] || 0).toFixed(3));
+  h += `<section class="panel"><h2>${t("Main-run cost per model ($)")}</h2>${groupedBars(Object.keys(cd.cost), ["cost"], cd, {fmt: v => "$" + (+v).toFixed(2), color: () => "#2a78d6"})}
+    ${table(["model", "requests", "input tokens", "output tokens", "cost ($)"], MODELS.map(m => [MNAME[m], R.usage[m].requests, R.usage[m].prompt_tokens.toLocaleString(), R.usage[m].completion_tokens.toLocaleString(), (R.cost[`${m}|main`] || 0).toFixed(4)]))}</section>`;
+
+  // 7. sources with most disagreement
+  const srcs = [...new Set(items.map(i => i.source))].map(s => { const its = items.filter(i => i.source === s);
+    return [s, its.length, Math.round(100 * its.filter(i => i.pattern.q2_framing === "unanimous").length / its.length) + "%", its.filter(i => i.opposite.q1_interest || i.opposite.q2_framing).length]; })
+    .sort((a, b) => b[3] - a[3] || parseInt(a[2]) - parseInt(b[2])).slice(0, 10);
+  h += `<section class="panel"><h2>${t("Sources with most opposite-side splits")}</h2>${table(["source", "items", "Q2 unanimous", "opposite sides (Q1/Q2)"], srcs)}</section>`;
+  document.getElementById("out").innerHTML = `<div class="grid">${h}</div>`;
+});
+</script></body></html>

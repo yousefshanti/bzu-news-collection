@@ -1,0 +1,87 @@
+{
+ "luna": {
+  "tries": [
+   {
+    "effort": "none",
+    "ok": true,
+    "reasoning_tokens": 0,
+    "provider": "OpenAI",
+    "cost": 6.5e-06
+   }
+  ],
+  "use": {
+   "effort": "none",
+   "exclude": true
+  }
+ },
+ "gemini": {
+  "tries": [
+   {
+    "effort": "none",
+    "ok": false,
+    "err": "400 {\"error\":{\"message\":\"Reasoning is mandatory for this endpoint and cannot be disabled.\",\"code\":400,\"metadata\":{\"provider_name\":null}}}"
+   },
+   {
+    "effort": "minimal",
+    "ok": true,
+    "reasoning_tokens": 0,
+    "provider": "Google AI Studio",
+    "cost": 2.775e-05
+   }
+  ],
+  "use": {
+   "effort": "minimal",
+   "exclude": true
+  }
+ },
+ "deepseek": {
+  "tries": [
+   {
+    "effort": "none",
+    "ok": true,
+    "reasoning_tokens": 0,
+    "provider": "Baidu",
+    "cost": 2.1414e-06
+   }
+  ],
+  "use": {
+   "effort": "none",
+   "exclude": true
+  }
+ },
+ "opus": {
+  "tries": [
+   {
+    "effort": "none",
+    "ok": false,
+    "err": "400 {\"error\":{\"message\":\"Reasoning is mandatory for this endpoint and cannot be disabled.\",\"code\":400,\"metadata\":{\"provider_name\":null}}}"
+   },
+   {
+    "effort": "minimal",
+    "ok": true,
+    "reasoning_tokens": 0,
+    "provider": "Azure",
+    "cost": 0.000384
+   }
+  ],
+  "use": {
+   "effort": "minimal",
+   "exclude": true
+  }
+ },
+ "haiku": {
+  "tries": [
+   {
+    "effort": "none",
+    "ok": true,
+    "reasoning_tokens": 0,
+    "provider": "Google",
+    "cost": 3.5e-06
+   }
+  ],
+  "use": {
+   "effort": "none",
+   "exclude": true
+  }
+ }
+}

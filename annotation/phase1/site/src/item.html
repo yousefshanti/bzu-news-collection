@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Item</title><link rel="stylesheet" href="style.css"></head>
+<body><header></header><main id="main"></main>
+<script src="i18n.js"></script>
+<script src="common.js"></script>
+<script>
+nav("items.html");
+const T = s => esc(tl(s));
+const SIDEC = {strong_israeli: "#1f5fae", lean_israeli: "#8bb4e8", neutral: "#b9b8b2", lean_palestinian: "#f2a27f", strong_palestinian: "#c4471b",
+               israeli_side: "#8bb4e8", palestinian_side: "#f2a27f", relevant: "#cfe8d9", partly_relevant: "#e6f1d0", not_relevant: "#e4e3df", insufficient_text: "#e4e3df"};
+const DARK = new Set(["strong_israeli", "strong_palestinian"]);
+const chip = v => `<span class="chip" style="background:${SIDEC[v] || "#efeee9"};color:${DARK.has(v) ? "#fff" : "#0b0b0b"}">${T(v)}</span>`;
+const id = new URLSearchParams(location.search).get("id");
+
+Promise.all([getJSON("data/items.json"), getJSON("data/texts.json")]).then(([items, texts]) => {
+  const i = items.findIndex(x => x.id === id), it = items[i], main = document.getElementById("main");
+  if (!it) { main.innerHTML = `<p>${t("Item not found.")} <a href="items.html">${t("all items back")}</a></p>`; return; }
+  const prev = items[i - 1], next = items[i + 1], text = texts[it.id];
+  document.title = `${t("Item")} ${it.id}`;
+  const on = new Set(MODELS);
+
+  // comparison table: rows = questions, cols = models
+  const rowsQ = [["q0_relevance", null], ["q1_interest", "q1_confidence"], ["q2_framing", "q2_confidence"]];
+  const cmp = `<div class="tw"><table class="cmp"><tr><th>${t("question")}</th>${MODELS.map(m => `<th><span class="sw" style="background:${COLOR[m]}"></span> ${MNAME[m]}</th>`).join("")}<th>${t("pattern")}</th></tr>` +
+    rowsQ.map(([q, c]) => `<tr class="${it.pattern[q] !== "unanimous" ? "split" : ""}"><th>${T(q)}</th>` +
+      MODELS.map(m => { const o = it.models[m]; if (o.missing) return `<td>${T("MISSING")}</td>`;
+        const v = o[q] ?? "NA"; return `<td>${chip(v)}${c && o[c] ? `<div class="small muted">${t("Confidence")}: ${T(o[c])}</div>` : ""}</td>`; }).join("") +
+      `<td><b>${T(it.pattern[q])}</b>${it.opposite[q] ? `<div class="small" style="color:#b3261e">${LANG === "ar" ? T("opposite") : "opposite sides"}</div>` : ""}</td></tr>`).join("") +
+    `</table></div>`;
+
+  // evidence: which quotes are exact substrings of the text
+  const evHTML = e => (e || []).map(x => `<div class="ev" dir="auto">${esc(x)} <span class="small ${text.includes(x) ? "ok" : "bad"}">${text.includes(x) ? "✓" : "✗ " + t("not exact")}</span></div>`).join("") || `<span class="muted small">${t("none")}</span>`;
+  const card = m => { const o = it.models[m];
+    if (o.missing) return `<div class="card"><h3><span class="sw" style="background:${COLOR[m]}"></span>${MNAME[m]}</h3><p>${t("No valid answer.")}</p></div>`;
+    return `<div class="card" style="border-top:4px solid ${COLOR[m]}"><h3>${MNAME[m]}</h3>
+      <div class="qblock"><div><b>${T("q1_interest")}</b> ${chip(o.q1_interest ?? "NA")}</div>
+        <div class="small" dir="auto">${esc(o.q1_reasoning ?? "")}</div>${evHTML(o.q1_evidence)}</div>
+      <div class="qblock"><div><b>${T("q2_framing")}</b> ${chip(o.q2_framing ?? "NA")}</div>
+        <div class="small" dir="auto">${esc(o.q2_reasoning ?? "")}</div>${evHTML(o.q2_evidence)}</div></div>`; };
+
+  // article with evidence highlighted per model (per-character owner sets)
+  function marked() {
+    const own = new Array(text.length).fill(null);
+    MODELS.filter(m => on.has(m) && !it.models[m].missing).forEach(m => {
+      [...(it.models[m].q1_evidence || []), ...(it.models[m].q2_evidence || [])].forEach(q => {
+        if (!q) return; let k = text.indexOf(q);
+        while (k >= 0) { for (let j = k; j < k + q.length; j++) (own[j] ||= new Set()).add(m); k = text.indexOf(q, k + q.length); }
+      });
+    });
+    let out = "", s = 0;
+    const key = j => own[j] ? [...own[j]].sort().join(",") : "";
+    for (let j = 1; j <= text.length; j++) {
+      if (j === text.length || key(j) !== key(s)) {
+        const seg = esc(text.slice(s, j)), k = key(s), c = k && COLOR[k.split(",")[0]];
+        out += k ? `<mark style="background:${c}33;border-bottom:2px solid ${c}" title="${k.split(",").map(x => MNAME[x]).join(", ")}">${seg}</mark>` : seg;
+        s = j;
+      }
+    }
+    return out;
+  }
+
+  main.innerHTML = `
+    <div class="itemnav"><a href="items.html">${t("all items back")}</a>
+      <span>${prev ? `<a class="btn" href="item.html?id=${prev.id}">${t("prev")}</a>` : ""} ${next ? `<a class="btn" href="item.html?id=${next.id}">${t("next")}</a>` : ""}
+      <span class="small muted">${t("keys_hint")}</span></span></div>
+    <h1>${it.id} ${it.human_review ? `<span class="tag">${t("human-review set")}</span>` : ""}</h1>
+    <div class="meta"><span><b>${t("Source")}</b> ${esc(it.source)}</span><span><b>${t("Date")}</b> ${esc(it.date)}</span>
+      <span><b>${t("Type")}</b> ${esc(it.type)}</span><span><b>${t("Words")}</b> ${it.words}</span>
+      <span><a href="${esc(it.url)}" rel="noopener noreferrer" target="_blank">${t("original")} ↗</a></span></div>
+    <h2>${t("Model answers compared")}</h2>${cmp}
+    <div class="two">
+      <section><h2>${t("Text (as the models saw it)")}</h2>
+        <div class="filters small">${t("Highlight evidence from")}: ${MODELS.map(m => `<label class="cb"><input type="checkbox" data-m="${m}" checked><span class="sw" style="background:${COLOR[m]}"></span>${MNAME[m]}</label>`).join("")}</div>
+        <div class="article" dir="auto" id="art"></div></section>
+      <section><h2>${t("Reasoning and evidence")}</h2><div class="cards one">${MODELS.map(card).join("")}</div></section>
+    </div>`;
+  const art = document.getElementById("art"); art.innerHTML = marked();
+  main.querySelectorAll("input[data-m]").forEach(cb => cb.onchange = () => { cb.checked ? on.add(cb.dataset.m) : on.delete(cb.dataset.m); art.innerHTML = marked(); });
+  document.addEventListener("keydown", e => {
+    if (e.target.matches("input,textarea,select")) return;
+    const back = LANG === "ar" ? "ArrowRight" : "ArrowLeft", fwd = LANG === "ar" ? "ArrowLeft" : "ArrowRight";
+    if (e.key === back && prev) location.href = `item.html?id=${prev.id}`;
+    if (e.key === fwd && next) location.href = `item.html?id=${next.id}`;
+  });
+});
+</script></body></html>

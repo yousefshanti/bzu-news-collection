@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Human labeling</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<header><b data-t="Human labeling">Human labeling</b>
+  <a href="#" data-task="blind" data-t="Blind labeling">Blind labeling</a><a href="#" data-task="arb" data-t="Arbitration of split items">Arbitration of split items</a>
+  <span style="margin-inline-start:auto;display:flex;gap:10px;align-items:center"><span id="langsw"></span><label class="small"><span data-t="Your name">Your name</span> <input id="name" size="14"></label>
+  <button id="export" class="primary" data-t="Export CSV">Export CSV</button></span>
+</header>
+<main>
+<p id="status" class="muted small"></p>
+<details><summary data-t="Guidelines (same instructions the models received)">Guidelines (same instructions the models received)</summary><pre id="guide" dir="ltr" lang="en" style="white-space:pre-wrap"></pre></details>
+<div id="nav" class="filters"></div>
+<div id="item"></div>
+</main>
+<script src="../i18n.js"></script>
+<script>
+document.getElementById("langsw").innerHTML = langSwitch();
+// Answers are kept in this browser (localStorage) and exported as CSV. Nothing is sent anywhere.
+const KEY = "bzu_phase1_labels_v1";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const $ = id => document.getElementById(id);
+let store = {name: "", answers: {}}, D, task = "blind", pos = {blind: 0, arb: 0}, memOnly = false;
+try { store = JSON.parse(localStorage.getItem(KEY)) || store; } catch (e) { memOnly = true; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { memOnly = true; } status(); };
+const list = () => task === "blind" ? D.blind : D.arbitration;
+const akey = (t, id) => `${t}:${id}`;
+
+function status() {
+  const done = t => (t === "blind" ? D.blind : D.arbitration).filter(x => store.answers[akey(t, x.id)]?.saved_at).length;
+  $("status").textContent = `${t("Blind")}: ${done("blind")}/${D.blind.length} ${t("saved")} · ${t("Arbitration")}: ${done("arb")}/${D.arbitration.length} ${t("saved")}` +
+    (memOnly ? " · " + (LANG === "ar" ? t("storage_warn") : "WARNING: browser storage unavailable; export before closing the page") : " · " + t("saved in this browser"));
+}
+
+function radios(name, opts, val, proposed) {
+  return `<div class="opts">${opts.map(o => `<label class="${proposed?.includes(o) ? "prop" : ""}"><input type="radio" name="${name}" value="${o}" ${val === o ? "checked" : ""}> ${esc(tl(o))}</label>`).join("")}</div>`;
+}
+
+function render() {
+  document.querySelectorAll("header a").forEach(a => a.classList.toggle("on", a.dataset.task === task));
+  const L = list(), i = Math.min(pos[task], L.length - 1);
+  if (!L.length) { $("item").innerHTML = `<p>${t("No items.")}</p>`; $("nav").innerHTML = ""; return; }
+  const it = L[i], a = store.answers[akey(task, it.id)] || {};
+  $("nav").innerHTML = `<button id="prev" ${i === 0 ? "disabled" : ""}>${LANG === "ar" ? t("Prev") : "← Prev"}</button>
+    <span>${t("Item")} ${i + 1} ${t("of")} ${L.length} · <b>${it.id}</b> ${a.saved_at ? t("✓ saved") : ""}</span>
+    <button id="next" ${i === L.length - 1 ? "disabled" : ""}>${LANG === "ar" ? t("Next") : "Next →"}</button>
+    <button id="nextopen">${t("Next unsaved")}</button>`;
+  const arb = task === "arb", P = it.proposed || {};
+  const intro = arb
+    ? `<p class="small muted">${LANG === "ar" ? t("arb_intro") : "The models disagreed on the highlighted questions. Highlighted labels are the ones the models proposed; you may pick any label. Pick the final label for every question."}</p>`
+    : `<p class="small muted">${LANG === "ar" ? t("blind_intro") : "Read the text and answer the three questions. For not_relevant / insufficient_text, leave Q1 and Q2 empty."}</p>`;
+  $("item").innerHTML = intro + `<div class="article" dir="auto">${esc(it.text)}</div>
+    <form id="f">
+    <fieldset class="q ${P.q0_relevance ? "prop" : ""}"><legend>${t("Q0 — Relevance")}</legend>${radios("q0", D.labels.q0_relevance, a.q0, P.q0_relevance)}</fieldset>
+    <fieldset class="q ${P.q1_interest ? "prop" : ""}"><legend>${t("Q1 — Content: whose interest does it serve, if true?")}</legend>${radios("q1", D.labels.q1_interest, a.q1, P.q1_interest)}
+      <div class="small">${t("Confidence")} ${radios("q1c", D.conf, a.q1c)}</div></fieldset>
+    <fieldset class="q ${P.q2_framing ? "prop" : ""}"><legend>${t("Q2 — Framing: is the writing sympathetic to one side?")}</legend>${radios("q2", D.labels.q2_framing, a.q2, P.q2_framing)}
+      <div class="small">${t("Confidence")} ${radios("q2c", D.conf, a.q2c)}</div></fieldset>
+    <label class="small">${t("Note")}<br><textarea name="note" rows="2" style="width:100%">${esc(a.note || "")}</textarea></label>
+    <p><button type="submit" class="primary">${t("Save and next")}</button> <button type="button" id="clear">${t("Clear Q1/Q2")}</button></p></form>`;
+  $("prev")?.addEventListener("click", () => { pos[task] = i - 1; render(); });
+  $("next")?.addEventListener("click", () => { pos[task] = i + 1; render(); });
+  $("nextopen").onclick = () => { const j = L.findIndex((x, k) => k > i && !store.answers[akey(task, x.id)]?.saved_at); if (j >= 0) { pos[task] = j; render(); } };
+  $("clear").onclick = () => document.querySelectorAll('#f input[name^="q1"],#f input[name^="q2"]').forEach(e => e.checked = false);
+  $("f").onsubmit = e => {
+    e.preventDefault();
+    const fd = new FormData(e.target), v = k => fd.get(k) || "";
+    if (!store.name.trim()) { alertBox(t("Enter your name first (top right).")); return; }
+    if (!v("q0")) { alertBox(t("Q0 is required.")); return; }
+    const needs = ["relevant", "partly_relevant"].includes(v("q0"));
+    if (needs && (!v("q1") || !v("q2"))) { alertBox(t("Q1 and Q2 are required when Q0 is relevant or partly_relevant.")); return; }
+    store.answers[akey(task, it.id)] = {task, id: it.id, q0: v("q0"), q1: needs ? v("q1") : "", q1c: needs ? v("q1c") : "",
+      q2: needs ? v("q2") : "", q2c: needs ? v("q2c") : "", note: v("note"), saved_at: new Date().toISOString()};
+    save();
+    if (i < L.length - 1) pos[task] = i + 1;
+    render(); window.scrollTo(0, 0);
+  };
+  status();
+}
+
+// inline message instead of alert() (dialogs block the page)
+function alertBox(msg) { const p = document.createElement("p"); p.style.color = "#b3261e"; p.textContent = msg; $("f").prepend(p); setTimeout(() => p.remove(), 4000); }
+
+function exportCSV() {
+  const cols = ["labeler", "task", "id", "q0_relevance", "q1_interest", "q1_confidence", "q2_framing", "q2_confidence", "note", "saved_at"];
+  const q = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
+  const rows = Object.values(store.answers).filter(a => a.saved_at)
+    .map(a => [store.name, a.task === "arb" ? "arbitration" : "blind", a.id, a.q0, a.q1, a.q1c, a.q2, a.q2c, a.note, a.saved_at].map(q).join(","));
+  const blob = new Blob(["﻿" + cols.join(",") + "\n" + rows.join("\n") + "\n"], {type: "text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob), link = document.createElement("a");
+  link.href = url; link.download = `bzu_labels_${(store.name || "anon").replace(/\W+/g, "_")}_${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+fetch("data.json").then(r => r.json()).then(d => {
+  D = d;
+  $("guide").textContent = d.guide;
+  if (LANG === "ar") fetch("../prompt_v1_ar.txt").then(r => r.text()).then(ar => {
+    const g = $("guide"); g.dir = "rtl"; g.lang = "ar";
+    g.textContent = ar.slice(ar.indexOf("<المهمة>"), ar.indexOf("<المُخرَج>")).trim() + "\n\n(ترجمة مرجعية؛ النماذج تلقّت النص الإنجليزي.)";
+  }).catch(() => {});
+  $("name").value = store.name || "";
+  $("name").oninput = e => { store.name = e.target.value; save(); };
+  $("export").onclick = exportCSV;
+  document.querySelectorAll("header a").forEach(a => a.onclick = e => { e.preventDefault(); task = a.dataset.task; render(); });
+  render();
+});
+</script></body></html>

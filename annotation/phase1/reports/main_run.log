@@ -1,0 +1,6 @@
+luna: 700 to do, providers ['openai', 'azure']
+gemini: 700 to do, providers ['google-ai-studio']
+deepseek: 700 to do, providers ['deepinfra/fp8', 'river', 'inference-net/us', 'inference-net/fp8', 'novita/fp8', 'reka', 'coreweave/fp8', 'cohere/fp8', 'ionstream', 'mancer/fp8', 'digitalocean', 'cloudflare', 'makora/fp8', 'crusoe/fp8', 'nebius/fp8', 'google-vertex/global', 'baseten/us', 'together', 'modal', 'baseten', 'parasail/fp8', 'fireworks', 'venice/fp8', 'fireworks/us']
+haiku: 700 to do, providers ['google-vertex/global', 'azure/global', 'anthropic']
+estimated cost $3.774; remaining credit $8.12; spent so far $0.8815
+done; spent so far $2.9295; remaining $6.15

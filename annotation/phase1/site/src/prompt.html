@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Prompt</title><link rel="stylesheet" href="style.css"></head>
+<body><header></header><main>
+<h1 data-t="Annotation prompt (v1)">Annotation prompt (v1)</h1>
+<p class="muted small" data-t="prompt_note">All models received the English version, unchanged. The Arabic text is a reference translation for readers; it was never sent to a model.</p>
+<div class="filters"><button id="b-both" data-t="Side by side">Side by side</button><button id="b-en">English</button><button id="b-ar">العربية</button></div>
+<div class="prompt-cols" id="cols">
+  <section id="c-en"><h2>English (sent to the models)</h2><pre class="prompt" dir="ltr" lang="en" id="en"></pre></section>
+  <section id="c-ar"><h2 dir="rtl">العربية (ترجمة مرجعية)</h2><pre class="prompt" dir="rtl" lang="ar" id="ar"></pre></section>
+</div>
+</main>
+<script src="i18n.js"></script>
+<script src="common.js"></script>
+<script>
+nav("prompt.html");
+applyLang();
+const $ = id => document.getElementById(id);
+Promise.all([fetch("prompt_v1_en.txt").then(r => r.text()), fetch("prompt_v1_ar.txt").then(r => r.text())]).then(([en, ar]) => { $("en").textContent = en; $("ar").textContent = ar; });
+const show = w => { $("c-en").hidden = w === "ar"; $("c-ar").hidden = w === "en"; $("cols").classList.toggle("one", w !== "both"); };
+$("b-both").onclick = () => show("both"); $("b-en").onclick = () => show("en"); $("b-ar").onclick = () => show("ar");
+show(window.innerWidth < 900 ? (LANG === "ar" ? "ar" : "en") : "both");
+</script></body></html>

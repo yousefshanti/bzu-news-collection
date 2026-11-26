@@ -1,0 +1,565 @@
+{
+ "seed": 20231007,
+ "db": "../snapshots/v2_sample_source_20261122.db",
+ "n_items": 700,
+ "edits": {
+  "url_or_email": 86,
+  "handle": 88,
+  "membership_footer": 7,
+  "embed_date_line": 19,
+  "byline": 74,
+  "outlet_or_agency": 760,
+  "correspondent": 49,
+  "outlet_ambiguous": 145,
+  "author": 181,
+  "staff_name": 11,
+  "read_more": 50,
+  "copyright_footer": 57,
+  "signature_line": 8
+ },
+ "leaks": {
+  "copyright_sign": 0
+ },
+ "per_source": {
+  "wafa": {
+   "short_after_scrub": 6,
+   "chosen": 20,
+   "eligible_by_tier": [
+    3085,
+    0,
+    1
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 19
+  },
+  "pbc": {
+   "excluded_video": 1,
+   "short_after_scrub": 5,
+   "chosen": 20,
+   "eligible_by_tier": [
+    825,
+    0,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 17
+  },
+  "alhaya": {
+   "short_after_scrub": 1,
+   "chosen": 20,
+   "eligible_by_tier": [
+    0,
+    0,
+    738
+   ],
+   "chosen_by_tier": [
+    0,
+    0,
+    20
+   ],
+   "days_covered": 20
+  },
+  "alayyam": {
+   "excluded_opinion_title": 25,
+   "chosen": 20,
+   "eligible_by_tier": [
+    0,
+    0,
+    130
+   ],
+   "chosen_by_tier": [
+    0,
+    0,
+    20
+   ],
+   "days_covered": 12
+  },
+  "alquds": {
+   "short_after_scrub": 3,
+   "chosen": 20,
+   "eligible_by_tier": [
+    1996,
+    0,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "maan": {
+   "short_after_scrub": 2,
+   "chosen": 20,
+   "eligible_by_tier": [
+    2320,
+    0,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "wattan": {
+   "excluded_video": 226,
+   "short_after_scrub": 3,
+   "chosen": 20,
+   "eligible_by_tier": [
+    3222,
+    0,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "alwatanvoice": {
+   "excluded_opinion": 4,
+   "short_after_scrub": 3,
+   "chosen": 20,
+   "eligible_by_tier": [
+    777,
+    0,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 17
+  },
+  "sama": {
+   "excluded_video": 26,
+   "excluded_opinion": 70,
+   "short_after_scrub": 2,
+   "chosen": 20,
+   "eligible_by_tier": [
+    1600,
+    9,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 19
+  },
+  "arab48": {
+   "excluded_video": 53,
+   "excluded_opinion": 50,
+   "chosen": 20,
+   "eligible_by_tier": [
+    1036,
+    54,
+    118
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "qudsn": {
+   "chosen": 20,
+   "eligible_by_tier": [
+    739,
+    0,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "safa": {
+   "excluded_video": 1,
+   "chosen": 20,
+   "eligible_by_tier": [
+    1130,
+    2,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "shehab": {
+   "excluded_opinion": 4,
+   "short_after_scrub": 1,
+   "chosen": 20,
+   "eligible_by_tier": [
+    623,
+    1,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 19
+  },
+  "paltoday": {
+   "excluded_opinion": 5,
+   "excluded_video": 1,
+   "excluded_press_release": 1,
+   "chosen": 20,
+   "eligible_by_tier": [
+    1148,
+    18,
+    2
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "aljazeera": {
+   "excluded_video": 360,
+   "excluded_opinion": 199,
+   "excluded_press_release": 1,
+   "chosen": 20,
+   "eligible_by_tier": [
+    2493,
+    20,
+    28
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "alaraby": {
+   "chosen": 20,
+   "eligible_by_tier": [
+    41,
+    13,
+    1
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "alqudsalarabi": {
+   "excluded_opinion": 47,
+   "chosen": 20,
+   "eligible_by_tier": [
+    695,
+    66,
+    3
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "almayadeen": {
+   "excluded_video": 476,
+   "chosen": 20,
+   "eligible_by_tier": [
+    1130,
+    16,
+    1
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "alarabiya": {
+   "excluded_video": 123,
+   "excluded_opinion": 26,
+   "chosen": 20,
+   "eligible_by_tier": [
+    439,
+    0,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "aawsat": {
+   "short_after_scrub": 1,
+   "chosen": 20,
+   "eligible_by_tier": [
+    2377,
+    0,
+    2
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "skynewsarabia": {
+   "excluded_video": 125,
+   "excluded_opinion": 4,
+   "chosen": 20,
+   "eligible_by_tier": [
+    1392,
+    0,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "alqaheranews": {
+   "chosen": 20,
+   "eligible_by_tier": [
+    3615,
+    6,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "bbcarabic": {
+   "excluded_opinion": 4,
+   "short_after_scrub": 1,
+   "chosen": 20,
+   "eligible_by_tier": [
+    197,
+    181,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 19
+  },
+  "france24": {
+   "excluded_video": 477,
+   "chosen": 20,
+   "eligible_by_tier": [
+    810,
+    0,
+    12
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "dw": {
+   "excluded_video": 5,
+   "chosen": 20,
+   "eligible_by_tier": [
+    291,
+    5,
+    3
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "rtarabic": {
+   "excluded_video": 301,
+   "short_after_scrub": 2,
+   "chosen": 20,
+   "eligible_by_tier": [
+    5122,
+    140,
+    1
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 19
+  },
+  "aa": {
+   "excluded": "no body text (extractor bug)"
+  },
+  "reuters": {
+   "chosen": 20,
+   "eligible_by_tier": [
+    366,
+    0,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "ap": {
+   "excluded_video": 29,
+   "chosen": 20,
+   "eligible_by_tier": [
+    78,
+    0,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "makan": {
+   "excluded_video": 16,
+   "chosen": 20,
+   "eligible_by_tier": [
+    461,
+    0,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "i24ar": {
+   "chosen": 20,
+   "eligible_by_tier": [
+    121,
+    0,
+    8
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "haaretz": {
+   "excluded_opinion": 168,
+   "short_after_scrub": 17,
+   "chosen": 20,
+   "eligible_by_tier": [
+    621,
+    106,
+    50
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 14
+  },
+  "toi": {
+   "chosen": 20,
+   "eligible_by_tier": [
+    441,
+    0,
+    975
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "jpost": {
+   "excluded_opinion": 338,
+   "excluded_video": 1,
+   "short_after_scrub": 3,
+   "chosen": 20,
+   "eligible_by_tier": [
+    3394,
+    1,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 18
+  },
+  "ynet": {
+   "chosen": 20,
+   "eligible_by_tier": [
+    739,
+    91,
+    0
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 20
+  },
+  "israelhayom": {
+   "excluded_opinion": 3,
+   "chosen": 20,
+   "eligible_by_tier": [
+    81,
+    10,
+    40
+   ],
+   "chosen_by_tier": [
+    20,
+    0,
+    0
+   ],
+   "days_covered": 19
+  }
+ },
+ "truncated": 1
+}

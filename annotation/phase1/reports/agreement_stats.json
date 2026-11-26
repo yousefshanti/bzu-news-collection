@@ -1,0 +1,154 @@
+{
+ "kappa": {
+  "q0_relevance": {
+   "classes": 4,
+   "items": 699,
+   "fleiss": 0.5054962148214097,
+   "cohen_mean": 0.5258150726126889,
+   "linear": null,
+   "quadratic": null
+  },
+  "q1_interest": {
+   "classes": 3,
+   "items": 636,
+   "fleiss": 0.7276249525433021,
+   "cohen_mean": 0.7280216253459728,
+   "linear": null,
+   "quadratic": null
+  },
+  "q2_framing": {
+   "classes": 5,
+   "items": 636,
+   "fleiss": 0.5513027379820681,
+   "cohen_mean": 0.5544298271005551,
+   "linear": 0.7164375272053615,
+   "quadratic": 0.8445429093261358
+  },
+  "q2_framing (3-class collapsed)": {
+   "classes": 3,
+   "items": 636,
+   "fleiss": 0.6613001911424152,
+   "cohen_mean": 0.6640187494261842,
+   "linear": 0.7376392422777324,
+   "quadratic": 0.8025513683463631
+  }
+ },
+ "pairwise": {
+  "luna|gemini": {
+   "q0_relevance": {
+    "kappa": 0.6210208349469445,
+    "agree": 0.9298998569384835
+   },
+   "q1_interest": {
+    "kappa": 0.7058185530177363,
+    "agree": 0.8632075471698113
+   },
+   "q2_framing": {
+    "kappa": 0.46623785972375265,
+    "agree": 0.5880503144654088
+   },
+   "q2_framing (3-class collapsed)": {
+    "kappa": 0.5647152426661192,
+    "agree": 0.7484276729559748
+   }
+  },
+  "luna|deepseek": {
+   "q0_relevance": {
+    "kappa": 0.5763796825877807,
+    "agree": 0.9084406294706724
+   },
+   "q1_interest": {
+    "kappa": 0.7506899147014551,
+    "agree": 0.8820754716981132
+   },
+   "q2_framing": {
+    "kappa": 0.6508099186753804,
+    "agree": 0.7405660377358491
+   },
+   "q2_framing (3-class collapsed)": {
+    "kappa": 0.7269149829663952,
+    "agree": 0.8569182389937107
+   }
+  },
+  "luna|haiku": {
+   "q0_relevance": {
+    "kappa": 0.31935891362703295,
+    "agree": 0.7882689556509299
+   },
+   "q1_interest": {
+    "kappa": 0.7023352054389596,
+    "agree": 0.85062893081761
+   },
+   "q2_framing": {
+    "kappa": 0.5956783959739587,
+    "agree": 0.699685534591195
+   },
+   "q2_framing (3-class collapsed)": {
+    "kappa": 0.6639217931216699,
+    "agree": 0.8113207547169812
+   }
+  },
+  "gemini|deepseek": {
+   "q0_relevance": {
+    "kappa": 0.6383360353213066,
+    "agree": 0.9141630901287554
+   },
+   "q1_interest": {
+    "kappa": 0.7469883204977814,
+    "agree": 0.8773584905660378
+   },
+   "q2_framing": {
+    "kappa": 0.5839409769313493,
+    "agree": 0.6776729559748428
+   },
+   "q2_framing (3-class collapsed)": {
+    "kappa": 0.6800618623562573,
+    "agree": 0.809748427672956
+   }
+  },
+  "gemini|haiku": {
+   "q0_relevance": {
+    "kappa": 0.4358882924815134,
+    "agree": 0.8154506437768241
+   },
+   "q1_interest": {
+    "kappa": 0.7233740249949256,
+    "agree": 0.8584905660377359
+   },
+   "q2_framing": {
+    "kappa": 0.48412968784979415,
+    "agree": 0.6069182389937107
+   },
+   "q2_framing (3-class collapsed)": {
+    "kappa": 0.6709574900530912,
+    "agree": 0.8018867924528302
+   }
+  },
+  "deepseek|haiku": {
+   "q0_relevance": {
+    "kappa": 0.5639066767115548,
+    "agree": 0.8483547925608012
+   },
+   "q1_interest": {
+    "kappa": 0.7389237334249792,
+    "agree": 0.8647798742138365
+   },
+   "q2_framing": {
+    "kappa": 0.5457821234490954,
+    "agree": 0.6540880503144654
+   },
+   "q2_framing (3-class collapsed)": {
+    "kappa": 0.6775411253935726,
+    "agree": 0.8128930817610063
+   }
+  }
+ },
+ "arbitration": {
+  "items": 700,
+  "any": 484,
+  "q0_or_q1": 265,
+  "q2": 418,
+  "tie_2v2": 164,
+  "opposite": 107
+ }
+}

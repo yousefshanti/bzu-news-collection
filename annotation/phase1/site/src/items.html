@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Items</title><link rel="stylesheet" href="style.css"></head>
+<body><header></header><main>
+<h1 data-t="All items">All items</h1>
+<div class="filters">
+  <label><span data-t="Item ID">Item ID</span><input id="f-id" size="8"></label>
+  <label><span data-t="Source">Source</span><select id="f-src"><option value="" data-t="all">all</option></select></label>
+  <label><span data-t="Model">Model</span><select id="f-model"><option value="" data-t="any">any</option></select></label>
+  <label><span data-t="Question">Question</span><select id="f-q"></select></label>
+  <label><span data-t="Label">Label</span><select id="f-label"><option value="" data-t="any">any</option></select></label>
+  <label><span data-t="Agreement">Agreement</span><select id="f-pat"><option value="" data-t="any">any</option></select></label>
+  <label><span data-t="Confidence">Confidence</span><select id="f-conf"><option value="" data-t="any">any</option></select></label>
+  <button id="f-reset" data-t="Reset">Reset</button>
+</div>
+<p id="count" class="muted small"></p>
+<div id="list"></div>
+</main>
+<script src="i18n.js"></script>
+<script src="common.js"></script>
+<script>
+nav("items.html");
+applyLang();
+const $ = id => document.getElementById(id);
+getJSON("data/items.json").then(items => {
+  const R = {q0_relevance: ["relevant", "partly_relevant", "not_relevant", "insufficient_text"], q1_interest: ["palestinian_side", "israeli_side", "neutral"],
+             q2_framing: ["strong_israeli", "lean_israeli", "neutral", "lean_palestinian", "strong_palestinian"]};
+  [...new Set(items.map(i => i.source))].sort().forEach(s => $("f-src").add(new Option(s)));
+  MODELS.forEach(m => $("f-model").add(new Option(MNAME[m], m)));
+  QS.forEach(q => $("f-q").add(new Option(tl(q), q)));
+  [["unanimous"], ["3-vs-1"], ["2-vs-2"], ["2-1-1"], ["1-1-1-1"], ["opposite", "opposite sides"], ["split", "any split"], ["missing"]].forEach(([v, n]) => $("f-pat").add(new Option(LANG === "ar" ? tl(v) : (n || v), v)));
+  ["high", "medium", "low"].forEach(c => $("f-conf").add(new Option(tl(c), c)));
+  $("f-q").value = "q2_framing";
+  const fillLabels = () => { const v = $("f-label").value; $("f-label").length = 1; [...R[$("f-q").value], "NA", "MISSING"].forEach(l => $("f-label").add(new Option(tl(l), l))); $("f-label").value = v; };
+  fillLabels();
+  const conf = q => q === "q1_interest" ? "q1_confidence" : q === "q2_framing" ? "q2_confidence" : null;
+  function render() {
+    const id = $("f-id").value.trim().toUpperCase(), src = $("f-src").value, m = $("f-model").value, q = $("f-q").value,
+          lab = $("f-label").value, pat = $("f-pat").value, cf = $("f-conf").value, ms = m ? [m] : MODELS;
+    const out = items.filter(it =>
+      (!id || it.id.includes(id)) && (!src || it.source === src) &&
+      (!lab || ms.some(x => label(it, x, q) === lab)) &&
+      (!cf || (conf(q) && ms.some(x => label(it, x, conf(q)) === cf && (!lab || label(it, x, q) === lab)))) &&
+      (!pat || (pat === "opposite" ? it.opposite[q] : pat === "split" ? it.pattern[q] !== "unanimous" : it.pattern[q] === pat)));
+    $("count").textContent = `${out.length} ${t("of")} ${items.length} ${t("items")} · ${t("question shown")}: ${tl(q)}`;
+    $("list").innerHTML = table(["id", "source", "date", "words", ...MODELS.map(x => MNAME[x]), "pattern"],
+      out.map(it => [it.id, it.source, it.date, it.words, ...MODELS.map(x => tl(label(it, x, q)) + (conf(q) && label(it, x, conf(q)) !== "NA" && !it.models[x].missing ? ` (${tl(label(it, x, conf(q)))})` : "")), tl(it.pattern[q]) + (it.opposite[q] ? " · " + (LANG === "ar" ? tl("opposite") : "opposite") : "")]))
+      .replace(/<td>([A-Z0-9]{6})<\/td>/g, '<td><a href="item.html?id=$1">$1</a></td>');
+  }
+  document.querySelectorAll(".filters input,.filters select").forEach(e => e.addEventListener("input", () => { if (e.id === "f-q") fillLabels(); render(); }));
+  $("f-reset").onclick = () => { document.querySelectorAll(".filters input").forEach(e => e.value = ""); document.querySelectorAll(".filters select").forEach(e => e.selectedIndex = 0); $("f-q").value = "q2_framing"; fillLabels(); render(); };
+  render();
+});
+</script></body></html>

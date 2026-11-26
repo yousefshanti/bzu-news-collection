@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Phase 1 report</title><link rel="stylesheet" href="style.css"></head>
+<body><header></header><main>
+<h1 data-t="Phase 1 annotation report">Phase 1 annotation report</h1>
+<p class="muted" id="intro"></p>
+<div id="charts"></div>
+<div id="reports"></div>
+</main>
+<script src="i18n.js"></script>
+<script src="common.js"></script>
+<script>
+nav("index.html");
+document.getElementById("intro").textContent = LANG === "ar" ? t("intro") : "700 articles, 35 sources, 4 teacher models (prompt v1). Arbitration and the theme task are deferred.";
+Promise.all([getJSON("data/report.json"), getJSON("data/items.json")]).then(([R, items]) => {
+  let h = `<h2>${t("Charts")}</h2>`;
+  for (const q of QS) {
+    const cats = [...R.labels[q], "NA", "MISSING"].filter(c => items.some(it => MODELS.some(m => label(it, m, q) === c)));
+    const data = Object.fromEntries(MODELS.map(m => [m, Object.fromEntries(cats.map(c => [c, items.filter(it => label(it, m, q) === c).length]))]));
+    h += `<h3>${tl(q)}: ${t("label counts per model")}</h3>${legend()}${groupedBars(cats, MODELS, data)}` +
+      `<details><summary class="small">${t("Table")}</summary>${table(["model", ...cats.map(tl)], MODELS.map(m => [MNAME[m], ...cats.map(c => data[m][c])]))}</details>`;
+  }
+  const pats = ["unanimous", "3-vs-1", "2-vs-2", "2-1-1", "1-1-1-1", "missing"];
+  const pq = [...QS, "q2_3class"];
+  const byQ = Object.fromEntries(pq.map(q => [q, Object.fromEntries(pats.map(p => [p, items.filter(it => it.pattern[q] === p).length]))]));
+  h += `<h3>${t("Agreement patterns among the 4 teachers")}</h3>` +
+    groupedBars(pats, pq, byQ, {color: s => ({q0_relevance: "#2a78d6", q1_interest: "#eb6834", q2_framing: "#1baf7a", q2_3class: "#eda100"})[s]}) +
+    `<div class="legend">${pq.map((q, i) => `<span><span class="sw" style="background:${["#2a78d6", "#eb6834", "#1baf7a", "#eda100"][i]}"></span> ${tl(q)}</span>`).join("")}</div>` +
+    table(["question", ...pats.map(tl)], pq.map(q => [tl(q), ...pats.map(p => byQ[q][p])]));
+  const runs = [...new Set(Object.keys(R.cost).map(k => k.split("|")[1]))];
+  h += `<h3>${t("Cost by model and run ($)")}</h3>` + table(["model", ...runs, "total"], [...new Set(Object.keys(R.cost).map(k => k.split("|")[0]))].map(m => {
+    const v = runs.map(r => R.cost[`${m}|${r}`] || 0); return [m, ...v.map(x => x.toFixed(4)), v.reduce((a, b) => a + b, 0).toFixed(4)];
+  }));
+  document.getElementById("charts").innerHTML = h;
+  const names = {"checks.md": "Automatic checks", "agreement.md": "Agreement and kappa", "sample.md": "Sample", "snapshot.md": "Snapshot",
+                 "models.md": "Models", "pilot.md": "Pilot"};
+  document.getElementById("reports").innerHTML = ["agreement.md", "checks.md", "sample.md", "models.md", "pilot.md", "snapshot.md"]
+    .map(r => `<section dir="ltr" lang="en"><h2>${t(names[r])}</h2>${R.reports[r]}</section>`).join("");
+  if (LANG === "ar") document.getElementById("reports").insertAdjacentHTML("afterbegin", `<p class="muted">${t("reports_note")}</p>`);
+});
+</script></body></html>

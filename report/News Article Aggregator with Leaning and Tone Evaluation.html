@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News Article Aggregator with Leaning and Tone Evaluation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2230; --muted:#5d6577; --line:#e3e6ec; --bg:#f6f7f9; --card:#fff;
+    --accent:#2f5d8a; --accent-soft:#e8eff6; --warm:#8a5a2f; --warm-soft:#f6eee6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7;font-size:15px}
+  .page{max-width:900px;margin:0 auto;padding:40px 28px 56px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:26px}
+  .kicker{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.02em}
+  h1{font-size:28px;margin:4px 0 6px;line-height:1.35}
+  .meta{color:var(--muted);font-size:14px}
+  h2{font-size:19px;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+  h2 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+    background:var(--ink);color:#fff;font-size:13px;font-weight:600}
+  h3{font-size:15.5px;margin:0 0 8px}
+  p{margin:0 0 10px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 6px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat b{display:block;font-size:26px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat span{color:var(--muted);font-size:13px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  ul{margin:0;padding-inline-start:18px}
+  li{margin:3px 0}
+  .muted{color:var(--muted)}
+  .small{font-size:13.5px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600;color:var(--muted);font-size:13px}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;
+    padding:0 8px;font-size:12.5px;font-weight:600;margin-inline-start:4px}
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 10px;counter-reset:s}
+  .step{background:var(--accent-soft);border-radius:10px;padding:12px 12px 10px;position:relative;font-size:13.5px;line-height:1.55}
+  .step::before{counter-increment:s;content:counter(s);display:block;font-weight:700;color:var(--accent);font-size:13px;margin-bottom:2px}
+  .step b{display:block;font-size:14px;margin-bottom:2px}
+  .levels{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;font-size:13px}
+  .levels span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:#fff}
+  .chal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .chal .card{background:var(--warm-soft);border-color:#ecdccb}
+  .chal h3{color:var(--warm)}
+  .vec{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:start;margin-top:12px;
+    background:#f3f5f8;border:1px dashed #c9d2de;border-radius:10px;padding:12px 14px;font-size:13.5px}
+  .vec .lbl{font-weight:700;color:var(--accent);white-space:nowrap}
+  .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .chain span{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+  .chain i{font-style:normal;color:var(--muted)}
+  td.num{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+  .note{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .plan{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;background:#fff}
+  .plan b{display:block;font-size:14px}
+  .plan .cost{font-size:18px;font-weight:700;color:var(--accent)}
+  .plan.rec{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  @media (max-width:700px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid2,.chal{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr}
+    .plans{grid-template-columns:1fr}
+  }
+  @page{size:A4;margin:14mm 13mm}
+  @media print{
+    html,body{background:#fff;font-size:12.5px}
+    .page{padding:0;max-width:none}
+    h1{font-size:23px} h2{font-size:16px;margin:18px 0 9px}
+    .stat b{font-size:21px}
+    .card,.stat,.step{break-inside:avoid}
+    section{break-inside:auto}
+    .keep{break-inside:avoid}
+    .card.split{break-inside:auto}
+    tr{break-inside:avoid}
+    .card{padding:12px 14px}
+    h2{break-after:avoid}
+    .chal{gap:8px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="kicker">مشروع تخرج · هندسة الحاسوب · جامعة بيرزيت</div>
+  <h1 dir="ltr" style="text-align:right">News Article Aggregator with Leaning and Tone Evaluation</h1>
+  <div class="meta">تقرير متابعة · تشرين الثاني 2026</div>
+</header>
+
+<p>بعد الاجتماع الماضي صار التحليل حسب <b>محاور الصراع</b> بدل طيف يمين/يسار، وبدأنا بمحور <b>فلسطين ↔ إسرائيل</b>. أنهينا المرحلة الأولى: جمع تغطية الشهر الأول من الحرب من كل القنوات المختارة.</p>
+
+<section>
+<h2><span class="n">1</span>ما أنجزناه</h2>
+
+<div class="stats">
+  <div class="stat"><b>52,670</b><span>مادة صحفية</span></div>
+  <div class="stat"><b>36</b><span>قناة، كلها فيها بيانات</span></div>
+  <div class="stat"><b>33</b><span>يوماً: 7 ت1 – 8 ت2 2023</span></div>
+  <div class="stat"><b>≈15%</b><span>من الطرف الإسرائيلي (≈7,700)</span></div>
+</div>
+
+<div class="grid2" style="margin-top:14px">
+  <div class="card">
+    <h3>القنوات (4 فئات)</h3>
+    <table>
+      <tr><td><b>فلسطيني محلي</b> <span class="tag">14</span></td><td class="small muted">وفا، تلفزيون فلسطين، الحياة الجديدة، الأيام، القدس، معاً، وطن، دنيا الوطن، سما، عرب 48، شبكة قدس، صفا، شهاب، فلسطين اليوم</td></tr>
+      <tr><td><b>عربي</b> <span class="tag">8</span></td><td class="small muted">الجزيرة، العربي الجديد، القدس العربي، الميادين، العربية، الشرق الأوسط، سكاي نيوز عربية، القاهرة الإخبارية</td></tr>
+      <tr><td><b>عالمي</b> <span class="tag">7</span></td><td class="small muted">بي بي سي عربي، فرانس 24، DW، RT، الأناضول، رويترز، AP</td></tr>
+      <tr><td><b>إسرائيلي</b> <span class="tag">7</span></td><td class="small muted">مكان، i24NEWS عربي، هآرتس، تايمز أوف إسرائيل، جيروزاليم بوست، Ynet، يسرائيل هيوم</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>ما يُحفظ والمنهجية</h3>
+    <ul class="small">
+      <li><b>لكل مادة:</b> العنوان، النص، تاريخ النشر، النوع (خبر، رأي، تحليل، تقرير، مقابلة، تغطية مباشرة…)، الكاتب، الوكالة المنقول عنها، القسم، طريقة الجمع، ونسخة الصفحة الأصلية.</li>
+      <li><b>لا تجاوز</b> لأي حجب أو جدار دفع.</li>
+      <li><b>المكرر</b> يُحذف داخل القناة فقط، لأن نقل المقال نفسه بين القنوات معلومة نحتاجها.</li>
+      <li>الأداة قابلة للاستئناف ومغطّاة باختبارات، وتصدر تقرير جودة لكل قناة.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card split" style="margin-top:14px">
+  <h3>طريقة الجمع تقنياً <span class="muted small" style="font-weight:400">(أداة Python، وكل قناة معرّفة في ملف إعدادات)</span></h3>
+  <div class="grid2">
+    <div>
+      <p class="small" style="margin-bottom:4px"><b>المرحلة 1: اكتشاف روابط الفترة</b></p>
+      <ul class="small">
+        <li><b>خرائط المواقع (sitemaps):</b> ملفات XML فيها رابط كل مقال وتاريخه.</li>
+        <li><b>أرقام المقالات:</b> المرور بالترتيب على الأرقام المتسلسلة في الروابط.</li>
+        <li><b>واجهة الموقع (API)</b> حيث توجد، مثل ynet.</li>
+        <li><b>GDELT:</b> ملفات رصد الأخبار العالمية كل 15 دقيقة، نأخذ منها روابط القناة.</li>
+        <li><b>أرشيف Wayback:</b> خرائط المواقع القديمة المحفوظة، وفهرس الأرشيف (CDX) لكل يوم.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="small" style="margin-bottom:4px"><b>المرحلة 2: الجلب والاستخراج</b></p>
+      <ul class="small">
+        <li><b>الجلب:</b> من الموقع مباشرة، أو من نسخة الأرشيف. طلب واحد في الثانية لكل موقع.</li>
+        <li><b>النص:</b> بمكتبة trafilatura، مع تحديد جسم المقال لبعض المواقع.</li>
+        <li><b>التاريخ والنوع:</b> من بيانات الصفحة (JSON-LD وmeta) ومسار الرابط، لا من تاريخ الجلب.</li>
+        <li><b>الفلترة:</b> حذف ما خارج الفترة، وكلمات المحور للقنوات العربية والعالمية، والمكرر بالرابط وبصمة النص.</li>
+        <li><b>التخزين:</b> قاعدة SQLite، والصفحات الأصلية مضغوطة. المواقع البطيئة بعيّنة يومية عشوائية (30–60).</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin:12px 0 4px"><b>مشاكل تقنية واجهتنا، وكيف عالجناها</b></p>
+  <table class="small">
+    <tr><th>المشكلة</th><th>المعالجة</th></tr>
+    <tr><td>فهرس الأرشيف (CDX) يتعطل كثيراً (أخطاء 503 و504)، فتوقف اكتشاف ست قنوات لساعات.</td><td>صار مكمّلاً لا شرطاً: نجمع من الطرق الأخرى أولاً، ونسجّل كل استعلام ونعيد الفاشل حتى 4 مرات.</td></tr>
+    <tr><td>مواقع تحجب الجمع الآلي (Cloudflare، Akamai، Radware).</td><td>نسخ الأرشيف فقط، بدون تجاوز الحجب.</td></tr>
+    <tr><td>نص مقالات جانبية يدخل في نص المقال (الشرق الأوسط، RT).</td><td>تحديد جسم المقال لكل موقع، وإعادة الاستخراج من الصفحات المحفوظة (40,206 مادة حُدّثت).</td></tr>
+    <tr><td>فلتر الموضوع التقط مواد لا علاقة لها بالمحور (حوالي 2,700 في RT).</td><td>الفلترة من النص الكامل بعد التنظيف، فحُذفت 3,229 مادة خارج الموضوع.</td></tr>
+    <tr><td>تواريخ بصيغة يوم/شهر قُرئت بالعكس.</td><td>قراءة اليوم أولاً، وفحص شامل للتواريخ لم يجد حالات مقلوبة بعده.</td></tr>
+    <tr><td>نسخ أرشيف فارغة تحتاج JavaScript (i24: 132)، وروابط غير محفوظة في الأرشيف (العربية: 985).</td><td>لا حل مجاني حالياً، ونبحث عن مصادر بديلة.</td></tr>
+    <tr><td>واجهة ynet ترجع 500 رابط فقط لكل طلب.</td><td>طلبات قصيرة متداخلة لكل يوم.</td></tr>
+  </table>
+</div>
+</section>
+
+<section>
+<h2><span class="n">2</span>التحديات</h2>
+<div class="chal">
+  <div class="card"><h3>مواقع تحجب الجمع الآلي</h3><p class="small">الميادين وسكاي نيوز عربية ويسرائيل هيوم تحجب الوصول الآلي. اعتمدنا على نسخها المحفوظة في الأرشيف فقط، بدون تجاوز الحجب.</p></div>
+  <div class="card"><h3>تغطية غير متساوية</h3><p class="small">بعض القنوات قليلة المواد: العربي الجديد 55، AP 107، i24 129. والطرف الإسرائيلي بالعربية قليل. نبحث عن مصادر رسمية إضافية لرويترز وAP.</p></div>
+  <div class="card"><h3>الأرشيف غير مستقر</h3><p class="small">خدمة البحث في الأرشيف تتعطل كثيراً، فبقيت أيام ناقصة لبعض القنوات. البحث فيها يُعاد تلقائياً لملء الفجوات.</p></div>
+  <div class="card"><h3>طبيعة الفترة</h3><p class="small">الشهر الأول من الحرب استثنائي ونبرته أعلى من المعتاد. وفلتر الكلمات للقنوات العربية والعالمية قد يُدخل انحيازاً، فسنراجعه بعد التجربة الأولى.</p></div>
+</div>
+</section>
+
+<section>
+<h2><span class="n">3</span>الخطوة القادمة</h2>
+
+<div class="card keep">
+  <h3>أ. تجميع الخبر الواحد من كل المصادر</h3>
+  <div class="flow">
+    <div class="step"><b>توحيد اللغة</b>ترجمة المواد الإنجليزية آلياً إلى العربية.</div>
+    <div class="step"><b>تمثيل المقال</b>تحويل كل مقال إلى متجه بنموذج AraModernBERT-STS.</div>
+    <div class="step"><b>التجميع</b>البحث في قاعدة المتجهات عن أقرب المقالات خلال نافذة زمنية قصيرة، وربطها في خبر واحد.</div>
+    <div class="step"><b>استقلال المصادر</b>القنوات التي تنقل عن الوكالة نفسها أو يملكها الطرف نفسه تُحسب مصدراً واحداً.</div>
+    <div class="step"><b>المعلومات</b>استخراج المعلومات من كل مقال، وتجميع المتشابه منها، ثم حساب درجة التأكيد.</div>
+  </div>
+  <div class="levels">
+    <span>🟢 مؤكدة من الطرفين</span><span>🟡 مؤكدة من طرف واحد</span><span>🟠 مصدر وحيد</span><span>🔴 متنازع عليها</span>
+  </div>
+  <div class="vec">
+    <div class="lbl">مقترح: قاعدة متجهات<br>(Vector Index)</div>
+    <div>
+      <p style="margin:0 0 6px">نفس فكرة البحث في RAG: نخزّن متجه كل مقال في قاعدة متجهات (<b>pgvector</b> داخل PostgreSQL، أو <b>FAISS</b>)، فنجد المقالات المتشابهة بسرعة بدل مقارنة كل مقال بكل المقالات.</p>
+      <div class="chain"><span>مقال جديد</span><i>←</i><span>متجه</span><i>←</i><span>أقرب 20 مقالاً من آخر 3 أيام</span><i>←</i><span>فحص دقيق: نفس الأشخاص والأماكن والتاريخ</span><i>←</i><span>ينضم لخبر قائم أو يبدأ خبراً جديداً</span></div>
+      <p style="margin:6px 0 0">القاعدة تبحث فقط، والفهم من موديل المتجهات. وفي المرحلة التالية نستخدم <b>RAG</b> كاملاً: نجلب تغطيات القنوات للخبر من القاعدة، ويكتب منها نموذج لغوي الملخص وشرح "ليش؟".</p>
+    </div>
+  </div>
+</div>
+
+<div class="card split" style="margin-top:14px">
+  <h3>ب. الموديلات: نموذج لغوي عبر API يعلّم البيانات، وموديل عربي صغير يتعلّم منها</h3>
+  <p class="small">النموذج الكبير يصنّف عيّنة متوازنة من حوالي 5,000 مادة (المحور، الموقف من كل طرف، النبرة)، وبشر يراجعون عيّنة اختبار. ثم ندرّب موديلاً عربياً صغيراً على هذه التسميات ليعمل في الموقع مجاناً.</p>
+  <div class="grid2">
+    <div>
+      <table>
+        <tr><th>نماذج قوية (API)</th><th>على 5,000 مادة</th></tr>
+        <tr><td><b>Claude</b> Sonnet 5.5</td><td class="num">≈ 21$</td></tr>
+        <tr><td><b>ChatGPT</b> GPT-6.1 Sol</td><td class="num">≈ 16$</td></tr>
+        <tr><td><b>Google</b> Gemini 4 Argon</td><td class="num">≈ 16$ *</td></tr>
+        <tr><td><b>DeepSeek</b> V4 Pro (صيني)</td><td class="num">≈ 8$</td></tr>
+        <tr><td><b>GLM-5.3</b> (صيني)</td><td class="num">≈ 21$</td></tr>
+        <tr><td><b>Qwen3.8-Max</b> (صيني)</td><td class="num">≈ 54$</td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th>نماذج خفيفة (API)</th><th>على كل المواد</th></tr>
+        <tr><td>GPT-6 Luna</td><td class="num">≈ 9$</td></tr>
+        <tr><td>Claude Haiku 5.5</td><td class="num">≈ 11$</td></tr>
+        <tr><td>DeepSeek V4.1 Flash</td><td class="num">≈ 22$</td></tr>
+        <tr><td>Gemini 3.1 Flash-Lite</td><td class="num">≈ 24$</td></tr>
+      </table>
+      <table style="margin-top:8px">
+        <tr><th>الموديل المدرَّب (مجاني على Kaggle)</th></tr>
+        <tr><td class="small"><b>AraBERTv02 / CAMeLBERT-MSA</b>: خفيفة وتعمل على CPU.</td></tr>
+        <tr><td class="small"><b>AraModernBERT</b>: يقرأ المقال كاملاً (حتى 8K token).</td></tr>
+        <tr><td class="small"><b>Gemma 4 E4B (LoRA)</b>: يصنّف ويكتب الشرح.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="plans">
+    <div class="plan"><b>موديل واحد</b><span class="cost">8–21$</span><br>DeepSeek V4 Pro، أو Claude Sonnet 5.5 إن كانت دقته في العربي أعلى.</div>
+    <div class="plan rec"><b>هجين (المقترح)</b><span class="cost">10–20$</span><br>نموذجان خفيفان يعلّمان الكل، والخلافات (20–30%) تذهب لنموذج قوي.</div>
+    <div class="plan"><b>مقارنة واسعة</b><span class="cost">≈ 105$</span><br>14 نموذجاً من شركات أمريكية وصينية على 5,000 مادة.</div>
+  </div>
+  <p class="small" style="margin:10px 0 0"><b>طريقة الاختيار:</b> نجرّب أولاً على 100 مادة معلَّمة يدوياً، ثم نقارن بـ Macro-F1 والثبات والسرعة والتكلفة، مع اختبار تحيّز (تغيير اسم القناة أو الطرف ومراقبة النتيجة). ومقارنة نماذج أمريكية وصينية على هذا المحور سؤال بحثي بحد ذاته: هل يختلف تصنيف الموقف حسب الشركة؟</p>
+  <p class="note">الأسعار تقديرية لتشرين الثاني 2026، مع الكاش وخصم الدفعات (Batch) وإيقاف التفكير، وقد تختلف ±30% حسب عدد الـ tokens الفعلي في العربي. * سعر Gemini 4 Argon يتضاعف بعد 30 تشرين الثاني.</p>
+</div>
+
+<div class="card keep" style="margin-top:14px">
+  <h3>ج. التجربة الأولى</h3>
+  <p class="small" style="margin:0">نطبّق التجميع ودرجة التأكيد على 3 إلى 5 أحداث كبيرة غطّاها الطرفان، مثل قصف المستشفى الأهلي (17 تشرين الأول)، ومعبر رفح، والهدنة. الناتج صفحة لكل حدث بالشكل المتفق عليه: المعلومات المتفق عليها، ثم توزيع القنوات على خط المحور، ثم روابط المصادر.</p>
+</div>
+</section>
+
+<footer>مشروع تخرج، جامعة بيرزيت · الأرقام من قاعدة البيانات بتاريخ 11 تشرين الثاني 2026</footer>
+</div>
+</body>
+</html>
