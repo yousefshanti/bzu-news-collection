@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Form answers</title><link rel="stylesheet" href="style.css"></head>
+<body><header></header><main>
+<h1 data-t="Form answers">Form answers</h1>
+<p class="small muted" data-t="answers_note"></p>
+<div id="tiles" class="tiles"></div>
+<div id="out"><p class="muted" data-t="Loading…">Loading…</p></div>
+</main>
+<script src="i18n.js"></script>
+<script src="common.js"></script>
+<script>
+nav("answers.html");
+applyLang();
+const count = (xs) => xs.reduce((c, x) => (c[x] = (c[x] || 0) + 1, c), {});
+const mode = (xs) => { const c = count(xs.filter(Boolean)); const k = Object.keys(c).sort((a, b) => c[b] - c[a]); return k.length ? `${tl(k[0])} (${c[k[0]]}/${xs.length})` : "–"; };
+const when = s => s ? new Date(s).toLocaleString() : "–";
+
+Promise.all([fetch("api/answers").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), getJSON("data/report.json")]).then(([A, R]) => {
+  const tile = (v, l, sub = "") => `<div class="tile"><div class="tv">${v}</div><div class="tl">${t(l)}</div>${sub ? `<div class="ts">${sub}</div>` : ""}</div>`;
+  const byItem = Object.groupBy(A, a => a.id), byLab = Object.groupBy(A, a => a.labeler_id);
+  const last = A.map(a => a.received_at).sort().at(-1);
+  document.getElementById("tiles").innerHTML = tile(A.length, "Answers") + tile(Object.keys(byLab).length, "Labelers") +
+    tile(Object.keys(byItem).length, "Articles answered", `${t("of")} 150`) + (last ? tile(new Date(last).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}), "Last answer", new Date(last).toLocaleDateString()) : "");
+  if (!A.length) { document.getElementById("out").innerHTML = `<p class="muted">${t("No answers yet.")}</p>`; return; }
+
+  let h = "";
+  // label distribution per question (Q1/Q2 only asked when Q0 is relevant/partly_relevant)
+  for (const [q, k] of [["q0_relevance", "q0"], ["q1_interest", "q1"], ["q2_framing", "q2"]]) {
+    const c = count(A.map(a => a[k]).filter(Boolean)), cats = R.labels[q];
+    h += `<section class="panel"><h2>${esc(tl(q))}</h2>${groupedBars(cats, ["answers"], {answers: c}, {color: () => "#2a78d6"})}</section>`;
+  }
+  h += `<section class="panel"><h2>${t("Per article")}</h2>` + table(["id", "Answers", "q0_relevance", "q1_interest", "q2_framing"],
+    Object.entries(byItem).sort((a, b) => b[1].length - a[1].length).map(([id, xs]) => [id, xs.length, mode(xs.map(x => x.q0)), mode(xs.map(x => x.q1)), mode(xs.map(x => x.q2))])) + `</section>`;
+  h += `<section class="panel"><h2>${t("Per labeler")}</h2>` + table(["Labeler", "Answers", "First answer", "Last answer"],
+    Object.entries(byLab).sort((a, b) => b[1].length - a[1].length).map(([l, xs]) => { const r = xs.map(x => x.received_at).sort(); return [l.slice(0, 8), xs.length, when(r[0]), when(r.at(-1))]; })) + `</section>`;
+  h += `<section class="panel"><h2>${t("All answers (newest first)")}</h2>` + table(["Received", "Labeler", "id", "q0_relevance", "q1_interest", "Confidence", "q2_framing", "Confidence"],
+    A.sort((a, b) => b.received_at.localeCompare(a.received_at)).map(a => [when(a.received_at), a.labeler_id.slice(0, 8), a.id, tl(a.q0), tl(a.q1) || "–", tl(a.q1c) || "–", tl(a.q2) || "–", tl(a.q2c) || "–"])) + `</section>`;
+  document.getElementById("out").innerHTML = h;
+}).catch(e => document.getElementById("out").innerHTML = `<p class="muted">${t("Could not load answers")} (${esc(e.message)})</p>`);
+</script>
+</body></html>

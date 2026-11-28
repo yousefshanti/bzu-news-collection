@@ -7,7 +7,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "
 const getJSON = p => fetch(p).then(r => r.json());
 
 function nav(on) {
-  const links = [["dashboard.html", "Dashboard"], ["index.html", "Report"], ["items.html", "Items"], ["summary.html", "Summaries"], ["prompt.html", "Prompt"]];
+  const links = [["dashboard.html", "Dashboard"], ["index.html", "Report"], ["items.html", "Items"], ["summary.html", "Summaries"], ["prompt.html", "Prompt"], ["answers.html", "Form answers"]];
   document.querySelector("header").innerHTML = `<b>${t("BZU Phase 1 annotation")}</b>` +
     links.map(([h, x]) => `<a href="${h}" class="${h === on ? "on" : ""}">${t(x)}</a>`).join("") + `<span style="margin-inline-start:auto">${langSwitch()}</span>`;
 }
