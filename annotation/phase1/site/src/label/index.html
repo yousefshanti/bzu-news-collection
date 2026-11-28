@@ -16,8 +16,7 @@
 <script src="../i18n.js"></script>
 <script>
 document.getElementById("langsw").innerHTML = langSwitch();
-// Answers are kept in this browser (localStorage) and exported as CSV. On the public site (data.json "submit": true)
-// each saved answer is also POSTed to /api/submit; unsent answers are retried on every save and page load.
+// Answers are kept in this browser (localStorage) and exported as CSV. Nothing is sent anywhere.
 const KEY = "bzu_phase1_labels_v1";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const $ = id => document.getElementById(id);
@@ -30,26 +29,7 @@ const akey = (t, id) => `${t}:${id}`;
 function status() {
   const done = t => (t === "blind" ? D.blind : D.arbitration).filter(x => store.answers[akey(t, x.id)]?.saved_at).length;
   $("status").textContent = `${t("Blind")}: ${done("blind")}/${D.blind.length} ${t("saved")} · ${t("Arbitration")}: ${done("arb")}/${D.arbitration.length} ${t("saved")}` +
-    (memOnly ? " · " + (LANG === "ar" ? t("storage_warn") : "WARNING: browser storage unavailable; export before closing the page") : " · " + t("saved in this browser")) +
-    (D.submit ? ` · ${t("sent")}: ${Object.values(store.answers).filter(a => a.sent).length}` + (unsent().length ? ` · ${t("not sent yet")}: ${unsent().length}` : "") : "");
-}
-
-const unsent = () => Object.values(store.answers).filter(a => a.saved_at && !a.sent);
-let sending = false;
-async function sendAll() {
-  if (!D.submit || sending) return;
-  sending = true;
-  store.lid ||= crypto.randomUUID();
-  for (const a of unsent()) {
-    try {
-      const r = await fetch("/api/submit", {method: "POST", headers: {"content-type": "application/json"},
-        body: JSON.stringify({labeler_id: store.lid, name: store.name, ...a, sent: undefined})});
-      if (!r.ok) break;
-      a.sent = true;
-    } catch (e) { break; }
-  }
-  sending = false;
-  save();
+    (memOnly ? " · " + (LANG === "ar" ? t("storage_warn") : "WARNING: browser storage unavailable; export before closing the page") : " · " + t("saved in this browser"));
 }
 
 function radios(name, opts, val, proposed) {
@@ -91,7 +71,7 @@ function render() {
     if (needs && (!v("q1") || !v("q2"))) { alertBox(t("Q1 and Q2 are required when Q0 is relevant or partly_relevant.")); return; }
     store.answers[akey(task, it.id)] = {task, id: it.id, q0: v("q0"), q1: needs ? v("q1") : "", q1c: needs ? v("q1c") : "",
       q2: needs ? v("q2") : "", q2c: needs ? v("q2c") : "", note: v("note"), saved_at: new Date().toISOString()};
-    save(); sendAll();
+    save();
     if (i < L.length - 1) pos[task] = i + 1;
     render(); window.scrollTo(0, 0);
   };
@@ -123,7 +103,6 @@ fetch("data.json").then(r => r.json()).then(d => {
   $("name").oninput = e => { store.name = e.target.value; save(); };
   $("export").onclick = exportCSV;
   document.querySelectorAll("header a").forEach(a => a.onclick = e => { e.preventDefault(); task = a.dataset.task; render(); });
-  if (!d.arbitration.length) document.querySelector('[data-task="arb"]').remove();
-  render(); sendAll();
+  render();
 });
 </script></body></html>

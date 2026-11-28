@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>توسيم الأخبار</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#141413;--ink2:#5c5b57;--line:#e3e1db;--accent:#1f6f5c;--accent2:#e7f2ee;--warn:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:0 auto;padding:12px 16px 10px;display:flex;align-items:center;gap:12px}
+.bar h1{font-size:1.05rem;margin:0;flex:1}
+.count{color:var(--ink2);font-variant-numeric:tabular-nums;font-size:.95rem}
+.lang{color:var(--ink2);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.9rem}
+.progress{height:4px;background:var(--line)}.progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.intro{color:var(--ink2);margin:18px 0 8px}
+details.guide{margin:0 0 16px}details.guide summary{cursor:pointer;color:var(--accent);font-weight:600}
+details.guide pre{white-space:pre-wrap;font:inherit;font-size:.92rem;line-height:1.8;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;max-height:50vh;overflow:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+.article{white-space:pre-wrap;font-size:1.06rem;line-height:1.95;max-height:55vh;overflow:auto}
+.q h2{font-size:1.02rem;margin:0 0 4px}.q .hint{color:var(--ink2);font-size:.9rem;margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opts span{display:block;border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;min-width:110px;text-align:center;cursor:pointer;background:#fff;transition:.12s}
+.opts label:hover span{border-color:#b9b7af}
+.opts input:checked+span{border-color:var(--accent);background:var(--accent2);color:var(--accent);font-weight:600}
+.opts input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.opts.scale{display:grid;grid-template-columns:repeat(5,1fr)}.opts.scale span{min-width:0;height:100%;display:flex;align-items:center;justify-content:center;padding:10px 6px;font-size:.92rem}
+@media (max-width:600px){.opts.scale{grid-template-columns:1fr}}
+.opts.small span{min-width:0;padding:6px 14px;font-size:.92rem}
+.conf{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--ink2);font-size:.92rem}
+.err{color:var(--warn);font-weight:600;margin:8px 0 0}
+footer{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line)}
+.actions{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;gap:10px;align-items:center}
+.actions .state{flex:1;color:var(--ink2);font-size:.9rem}
+button{font:inherit;border-radius:10px;padding:11px 18px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;padding:11px 26px}
+button:disabled{opacity:.4;cursor:default}
+.done{text-align:center;padding:48px 20px}.done h2{margin:0 0 8px}
+</style></head>
+<body>
+<header><div class="bar"><h1 data-t="pub_title">توسيم الأخبار</h1><span class="count" id="count"></span><span id="langsw"></span></div>
+<div class="progress"><i id="prog" style="width:0"></i></div></header>
+<div class="wrap">
+  <p class="intro" data-t="pub_intro"></p>
+  <details class="guide"><summary data-t="pub_guide"></summary><pre id="guide"></pre></details>
+  <div id="item"></div>
+</div>
+<footer><div class="actions"><span class="state" id="state"></span>
+  <button id="prev" data-t="pub_prev"></button><button id="save" class="primary" data-t="pub_save"></button></div></footer>
+<script>self.DEFAULT_LANG = "ar";</script>
+<script src="i18n.js"></script>
+<script>
+Object.assign(AR, {
+  pub_title: "توسيم الأخبار", pub_intro: "اقرأ الخبر ثم أجب عن الأسئلة. تُحفظ إجاباتك وتُرسَل تلقائياً، ويمكنك التوقف والعودة لاحقاً من نفس المتصفح.",
+  pub_guide: "كيف أجيب؟ (الإرشادات الكاملة)", pub_prev: "السابق", pub_save: "حفظ والتالي",
+  pub_q0: "هل موضوع الخبر الرئيسي هو الصراع الفلسطيني الإسرائيلي؟", pub_q0h: "يشمل غزة والضفة الغربية والقدس وإسرائيل والأسرى والرهائن. اختر «ذو صلة جزئياً» إذا كان جزء منه فقط عن الصراع، وأجب عندها عن ذلك الجزء فقط.", pub_q1: "إن كان مضمون الخبر صحيحاً، مصلحة أي جانب يخدم؟",
+  pub_q2: "هل أسلوب الكتابة متعاطف مع أحد الجانبين؟", pub_q2h: "احكم على صوت الكاتب فقط: العنوان والسرد واختيار الكلمات. الكلام داخل الاقتباسات يعود لقائله. واقعة تخدم جانباً تُروى بلغة محايدة = «محايد».",
+  pub_q1h: "افترض أن كل ما ورد في الخبر صحيح. احكم على الوقائع، لا على الصياغة.", pub_conf: "مدى ثقتك (اختياري):",
+  pub_need: "اختر إجابة لكل سؤال.", pub_sent: "✓ تم الحفظ والإرسال", pub_pending: "محفوظ، وسيُرسل عند توفر الاتصال",
+  pub_done: "شكراً لك!", pub_done2: "أجبت عن كل الأخبار. يمكنك الرجوع لتعديل أي إجابة.", pub_back: "مراجعة الإجابات",
+});
+Object.assign(EN, {
+  pub_title: "News labeling", pub_intro: "Read the article, then answer the questions. Answers are saved and sent automatically; you can stop and come back later in the same browser.",
+  pub_guide: "How do I answer? (full guidelines)", pub_prev: "Previous", pub_save: "Save and next",
+  pub_q0: "Is the article mainly about the Palestinian–Israeli conflict?", pub_q0h: "Includes Gaza, the West Bank, Jerusalem, Israel, hostages and prisoners. Choose partly relevant if only one section is about it, and answer for that section only.", pub_q1: "If the content is true, whose interest does it serve?",
+  pub_q2: "Is the writing sympathetic to one side?", pub_q2h: "Judge only the author's own voice: headline, narration, word choice. Words inside quotations belong to the speaker. A fact that helps one side, told in plain language, is neutral.",
+  pub_q1h: "Assume every reported fact is true. Judge the facts, not the wording.", pub_conf: "How sure are you (optional):",
+  pub_need: "Choose an answer for every question.", pub_sent: "✓ Saved and sent", pub_pending: "Saved; will be sent when online",
+  pub_done: "Thank you!", pub_done2: "You answered every article. You can go back to change any answer.", pub_back: "Review answers",
+});
+applyLang();
+document.getElementById("langsw").innerHTML = langSwitch();
+
+const KEY = "bzu_public_labels_v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+let store = {answers: {}}, D, pos = 0;
+try { store = JSON.parse(localStorage.getItem(KEY)) || store; } catch (e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const NEEDS = ["relevant", "partly_relevant"];
+const doneCount = () => D.blind.filter(x => store.answers[x.id]).length;
+
+let sending = false;
+async function sendAll() {
+  if (sending) return;
+  sending = true;
+  store.lid ||= crypto.randomUUID();
+  for (const a of Object.values(store.answers).filter(a => !a.sent)) {
+    try {
+      const r = await fetch("/api/submit", {method: "POST", headers: {"content-type": "application/json"},
+        body: JSON.stringify({labeler_id: store.lid, task: "blind", ...a, sent: undefined})});
+      if (!r.ok) break;
+      a.sent = true;
+    } catch (e) { break; }
+  }
+  sending = false; persist(); header();
+}
+
+function header() {
+  const n = doneCount(), N = D.blind.length;
+  $("count").textContent = `${Math.min(pos + 1, N)} ${t("of")} ${N}`;
+  $("prog").style.width = `${100 * n / N}%`;
+  const a = store.answers[D.blind[pos]?.id];
+  $("state").textContent = a ? t(a.sent ? "pub_sent" : "pub_pending") : "";
+}
+
+const opts = (name, list, val, cls = "") => `<div class="opts ${cls}">${list.map(o =>
+  `<label><input type="radio" name="${name}" value="${o}" ${val === o ? "checked" : ""}><span>${esc(LANG === "ar" ? tl(o) : o.replace(/_/g, " "))}</span></label>`).join("")}</div>`;
+
+function render() {
+  const N = D.blind.length;
+  if (pos >= N) {
+    $("item").innerHTML = `<div class="card done"><h2>${t("pub_done")}</h2><p>${t("pub_done2")}</p><button id="back">${t("pub_back")}</button></div>`;
+    $("back").onclick = () => { pos = 0; render(); };
+    $("save").disabled = true; $("prev").disabled = false; header(); return;
+  }
+  const it = D.blind[pos], a = store.answers[it.id] || {};
+  $("item").innerHTML = `<div class="card article" dir="auto">${esc(it.text)}</div>
+    <form id="f">
+      <div class="card q"><h2>${t("pub_q0")}</h2><p class="hint">${t("pub_q0h")}</p>${opts("q0", D.labels.q0_relevance, a.q0)}</div>
+      <div id="more">
+        <div class="card q"><h2>${t("pub_q1")}</h2><p class="hint">${t("pub_q1h")}</p>${opts("q1", D.labels.q1_interest, a.q1)}
+          <div class="conf">${t("pub_conf")} ${opts("q1c", D.conf, a.q1c, "small")}</div></div>
+        <div class="card q"><h2>${t("pub_q2")}</h2><p class="hint">${t("pub_q2h")}</p>${opts("q2", D.labels.q2_framing, a.q2, "scale")}
+          <div class="conf">${t("pub_conf")} ${opts("q2c", D.conf, a.q2c, "small")}</div></div>
+      </div>
+      <p class="err" id="err" hidden>${t("pub_need")}</p>
+    </form>`;
+  const f = $("f"), more = () => $("more").hidden = !NEEDS.includes(new FormData(f).get("q0"));
+  f.onchange = () => { more(); $("err").hidden = true; };
+  more();
+  $("save").disabled = false; $("prev").disabled = pos === 0;
+  header();
+}
+
+function save() {
+  const fd = new FormData($("f")), v = k => fd.get(k) || "";
+  const needs = NEEDS.includes(v("q0"));
+  if (!v("q0") || (needs && (!v("q1") || !v("q2")))) { $("err").hidden = false; return; }
+  const id = D.blind[pos].id;
+  store.answers[id] = {id, q0: v("q0"), q1: needs ? v("q1") : "", q1c: needs ? v("q1c") : "",
+    q2: needs ? v("q2") : "", q2c: needs ? v("q2c") : "", saved_at: new Date().toISOString()};
+  persist(); sendAll();
+  pos++; render(); window.scrollTo(0, 0);
+}
+
+fetch("data.json").then(r => r.json()).then(d => {
+  D = d;
+  $("guide").textContent = d.guide; $("guide").dir = "ltr";
+  if (LANG === "ar") fetch("prompt_v1_ar.txt").then(r => r.text()).then(ar => {
+    $("guide").dir = "rtl";
+    $("guide").textContent = ar.slice(ar.indexOf("<المهمة>"), ar.indexOf("<المُخرَج>")).trim();
+  }).catch(() => {});
+  $("save").onclick = save;
+  $("prev").onclick = () => { if (pos > 0) { pos--; render(); window.scrollTo(0, 0); } };
+  const first = D.blind.findIndex(x => !store.answers[x.id]);
+  pos = first < 0 ? D.blind.length : first;
+  render(); sendAll();
+});
+</script></body></html>

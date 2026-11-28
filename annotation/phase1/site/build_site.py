@@ -145,7 +145,7 @@ def main():
 
 
 PUB = P1 / "public_label"
-PUBLIC_FILES = ["style.css", "i18n.js", "prompt_v1_ar.txt", "robots.txt", "label/index.html"]
+PUBLIC_FILES = ["i18n.js", "prompt_v1_ar.txt", "robots.txt"]
 
 
 def build_public(human, texts):
@@ -153,15 +153,14 @@ def build_public(human, texts):
     dist = PUB / "dist"
     if dist.exists():
         shutil.rmtree(dist)
-    (dist / "label").mkdir(parents=True)
+    dist.mkdir(parents=True)
     for f in PUBLIC_FILES:
         shutil.copy(SITE / "src" / f, dist / f)
-    (dist / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=label/">', encoding="utf-8")
+    shutil.copy(PUB / "src/index.html", dist / "index.html")
     guide = annotate.load_prompt("v1")[1].split("{article_text}")[0].strip()
     labels = {q: v for q, v in analyze.Q.items()}
-    json.dump({"blind": [{"id": i, "text": texts[i]} for i in human], "arbitration": [], "guide": guide,
-               "labels": labels, "conf": annotate.CONF, "submit": True},
-              open(dist / "label/data.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump({"blind": [{"id": i, "text": texts[i]} for i in human], "guide": guide, "labels": labels, "conf": annotate.CONF},
+              open(dist / "data.json", "w", encoding="utf-8"), ensure_ascii=False)
     # the submit function validates against this (committed; rebuilt here so it never drifts)
     json.dump({"ids": human, "labels": labels, "conf": annotate.CONF},
               open(PUB / "api/_allowed.json", "w", encoding="utf-8"), indent=1)
