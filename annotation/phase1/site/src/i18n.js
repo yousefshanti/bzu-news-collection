@@ -41,7 +41,7 @@ const AR = {
   // labeling
   "Human labeling": "التوسيم البشري", "Blind labeling": "توسيم أعمى", "Arbitration of split items": "تحكيم المواد المختلف عليها",
   "Your name": "اسمك", "Export CSV": "تصدير CSV", "Guidelines (same instructions the models received)": "الإرشادات (ترجمة للتعليمات التي تلقتها النماذج)",
-  "Blind": "الأعمى", "Arbitration": "التحكيم", "saved": "محفوظة", "saved in this browser": "محفوظ في هذا المتصفح",,
+  "Blind": "الأعمى", "Arbitration": "التحكيم", "saved": "محفوظة", "saved in this browser": "محفوظ في هذا المتصفح",
   "storage_warn": "تحذير: تخزين المتصفح غير متاح؛ صدِّر الإجابات قبل إغلاق الصفحة",
   "Item": "مادة", "Prev": "→ السابق", "Next": "التالي ←", "Next unsaved": "التالي غير المحفوظ", "✓ saved": "✓ محفوظة", "No items.": "لا توجد مواد.",
   "arb_intro": "اختلفت النماذج في الأسئلة المظلَّلة. التسميات المظلَّلة هي ما اقترحته النماذج، ويمكنك اختيار أي تسمية. اختر التسمية النهائية لكل سؤال.",
