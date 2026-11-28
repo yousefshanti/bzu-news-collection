@@ -64,7 +64,7 @@ const AR = {
   "Main-run cost per model ($)": "تكلفة التشغيل الرئيسي لكل نموذج ($)", "requests": "الطلبات", "input tokens": "رموز الإدخال", "output tokens": "رموز الإخراج", "cost ($)": "التكلفة ($)",
   "Sources with most opposite-side splits": "المصادر الأكثر انقساماً بين جانبين متعاكسين",
   // form answers
-  "Form answers": "إجابات النموذج العام", "Download CSV": "تنزيل CSV", "Loading…": "جارٍ التحميل…", "Answers": "الإجابات", "Labelers": "المشاركون", "Articles answered": "مقالات أُجيب عنها",
+  "Form answers": "إجابات النموذج العام", "Download CSV": "تنزيل CSV", "Article": "المقال", "Model answers": "إجابات النماذج", "click_note": "اضغط على أي صف لعرض نص الخبر مع إجابات النموذج عنه.", "Loading…": "جارٍ التحميل…", "Answers": "الإجابات", "Labelers": "المشاركون", "Articles answered": "مقالات أُجيب عنها",
   "Last answer": "آخر إجابة", "First answer": "أول إجابة", "No answers yet.": "لا توجد إجابات بعد.", "Per article": "حسب المقال", "Per labeler": "حسب المشارك",
   "Labeler": "المشارك", "Received": "وقت الاستلام", "All answers (newest first)": "كل الإجابات (الأحدث أولاً)", "Could not load answers": "تعذّر تحميل الإجابات",
   "answers_note": "إجابات الموقع العام bzu-label.vercel.app، تُقرأ مباشرة من مخزن Blob الخاص. المشارك = أول ٨ أحرف من رقمه العشوائي.",
@@ -78,7 +78,7 @@ const AR = {
 const EN = {kappa_note: "Kappa: 1 = perfect agreement, 0 = chance level. Q1 and Q2 use items where all 4 models gave a label.",
   q2dist_note: "Shares of the items each model labelled on Q2.", arb_note: "An item is a candidate when the 4 models disagree on at least one question. Arbitration has not been run.",
   prompt_note: "All models received the English version, unchanged. The Arabic text is a reference translation for readers; it was never sent to a model.",
-  keys_hint: "Use the arrow keys to move", answers_note: "Answers from the public site bzu-label.vercel.app, read live from the private Blob store. Labeler = first 8 characters of the random labeler id.", Item: "Item", "all items back": "← All items", prev: "← Previous", next: "Next →"};
+  keys_hint: "Use the arrow keys to move", click_note: "Click any row to see the article text with the form answers about it.", answers_note: "Answers from the public site bzu-label.vercel.app, read live from the private Blob store. Labeler = first 8 characters of the random labeler id.", Item: "Item", "all items back": "← All items", prev: "← Previous", next: "Next →"};
 // short names for chart axes
 const AR_SHORT = {palestinian_side: "فلسطيني", israeli_side: "إسرائيلي", strong_israeli: "إسرائيلي قوي", lean_israeli: "ميل إسرائيلي",
   lean_palestinian: "ميل فلسطيني", strong_palestinian: "فلسطيني قوي", partly_relevant: "جزئي", q0_relevance: "س٠", q1_interest: "س١", q2_framing: "س٢", q2_3class: "س٢ (٣ فئات)", MISSING: "بلا إجابة", NA: "لا ينطبق"};
