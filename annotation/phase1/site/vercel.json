@@ -1,4 +1,8 @@
 {
+  "buildCommand": "python3 build_site.py",
+  "outputDirectory": "dist",
+  "installCommand": "",
+  "framework": null,
   "headers": [
     { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
   ]

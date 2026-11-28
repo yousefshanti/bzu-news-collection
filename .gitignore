@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 raw/
+!/annotation/phase1/data/raw/
 raw_probe/
 logs/
 untitled folder/
