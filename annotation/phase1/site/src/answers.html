@@ -6,7 +6,6 @@
 <p class="small muted" data-t="answers_note"></p>
 <p><button id="csv" disabled data-t="Download CSV">Download CSV</button></p>
 <div id="tiles" class="tiles"></div>
-<div id="view"></div>
 <div id="out"><p class="muted" data-t="Loading…">Loading…</p></div>
 </main>
 <script src="i18n.js"></script>
@@ -16,23 +15,8 @@ nav("answers.html");
 applyLang();
 const count = (xs) => xs.reduce((c, x) => (c[x] = (c[x] || 0) + 1, c), {});
 const mode = (xs) => { const c = count(xs.filter(Boolean)); const k = Object.keys(c).sort((a, b) => c[b] - c[a]); return k.length ? `${tl(k[0])} (${c[k[0]]}/${xs.length})` : "–"; };
-// like table() but each row opens its article; keys[i] = [id, labeler or ""]
+// like table() but each row opens its article page (item.html with the form answers on top); keys[i] = [id, labeler or ""]
 const ctable = (head, rows, keys) => `<div class="tw"><table><tr>${head.map(x => `<th>${esc(t(x))}</th>`).join("")}</tr>${rows.map((r, i) => `<tr class="open" tabindex="0" data-id="${esc(keys[i][0])}" data-lab="${esc(keys[i][1])}">${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
-let TEXTS, ITEMS;
-async function show(id, lab, A) {
-  TEXTS ??= await getJSON("data/texts.json");
-  ITEMS ??= Object.fromEntries((await getJSON("data/items.json")).map(it => [it.id, it]));
-  const it = ITEMS[id], row = cells => `<tr>${cells.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`;
-  const models = it ? `<details><summary>${t("Model answers")} (${MODELS.length})</summary><div class="tw"><table><tr>${["Model", "q0_relevance", "q1_interest", "Confidence", "q2_framing", "Confidence"].map(x => `<th>${esc(t(x))}</th>`).join("")}</tr>` +
-    MODELS.map(m => row([MNAME[m], ...["q0_relevance", "q1_interest", "q1_confidence", "q2_framing", "q2_confidence"].map(q => tl(label(it, m, q)))])).join("") + `</table></div></details>` : "";
-  const xs = A.filter(a => a.id === id);
-  document.getElementById("view").innerHTML = `<section class="panel"><h2>${t("Article")} ${esc(id)} <a class="small" href="item.html?id=${encodeURIComponent(id)}">${t("Model answers")} →</a></h2>` +
-    `<div class="tw"><table><tr>${["Labeler", "q0_relevance", "q1_interest", "Confidence", "q2_framing", "Confidence", "Received"].map(x => `<th>${esc(t(x))}</th>`).join("")}</tr>` +
-    xs.map(a => `<tr class="${a.labeler_id === lab ? "sel" : ""}">${[a.labeler_id.slice(0, 8), tl(a.q0), tl(a.q1) || "–", tl(a.q1c) || "–", tl(a.q2) || "–", tl(a.q2c) || "–", when(a.received_at)].map(c => `<td>${esc(c)}</td>`).join("")}</tr>` +
-      (models && `<tr class="models"><td colspan="7">${models}</td></tr>`)).join("") + `</table></div>` +
-    `<div class="article" dir="auto">${esc(TEXTS[id] ?? t("Item not found."))}</div></section>`;
-  document.getElementById("view").scrollIntoView({behavior: "smooth"});
-}
 const when = s => s ? new Date(s).toLocaleString() : "–";
 
 Promise.all([fetch("api/answers").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), getJSON("data/report.json")]).then(([A, R]) => {
@@ -66,7 +50,7 @@ Promise.all([fetch("api/answers").then(r => { if (!r.ok) throw new Error(r.statu
     A.map(a => [when(a.received_at), a.labeler_id.slice(0, 8), a.id, tl(a.q0), tl(a.q1) || "–", tl(a.q1c) || "–", tl(a.q2) || "–", tl(a.q2c) || "–"]), A.map(a => [a.id, a.labeler_id])) + `</section>`;
   const out = document.getElementById("out");
   out.innerHTML = h;
-  const open = e => { const r = e.target.closest("tr.open"); if (r) show(r.dataset.id, r.dataset.lab, A); };
+  const open = e => { const r = e.target.closest("tr.open"); if (r) location.href = `item.html?id=${encodeURIComponent(r.dataset.id)}&from=answers&lab=${encodeURIComponent(r.dataset.lab)}`; };
   out.onclick = open;
   out.onkeydown = e => { if (e.key === "Enter") open(e); };
 }).catch(e => document.getElementById("out").innerHTML = `<p class="muted">${t("Could not load answers")} (${esc(e.message)})</p>`);

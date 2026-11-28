@@ -52,4 +52,3 @@ mark{color:inherit;border-radius:2px}
 svg.chart{direction:ltr}
 pre.prompt[lang=ar]{font-family:inherit;font-size:15px;line-height:1.9}
 tr.open{cursor:pointer}tr.open:hover td,tr.open:focus td{background:#eef4fc}tr.sel td{font-weight:600;background:#fff6e0}
-tr.models>td{padding-top:0;padding-bottom:10px}tr.models summary{cursor:pointer;color:var(--ink2);font-size:12px}tr.models table{margin:6px 0 0}
