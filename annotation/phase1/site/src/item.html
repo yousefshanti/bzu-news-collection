@@ -19,7 +19,12 @@ const when = s => s ? new Date(s).toLocaleString() : "–";
 Promise.all([getJSON("data/items.json"), getJSON("data/texts.json"), FROM ? fetch("api/answers").then(r => r.ok ? r.json() : []).catch(() => []) : []]).then(([items, texts, answers]) => {
   const i = items.findIndex(x => x.id === id), it = items[i], main = document.getElementById("main");
   if (!it) { main.innerHTML = `<p>${t("Item not found.")} <a href="items.html">${t("all items back")}</a></p>`; return; }
-  const prev = !FROM && items[i - 1], next = !FROM && items[i + 1], text = texts[it.id];
+  // from the answers page, prev/next walk the answered articles, newest answer first (same order as "All answers")
+  const last = {}; answers.forEach(a => { if (!(a.received_at <= last[a.id])) last[a.id] = a.received_at; });
+  const seq = FROM ? Object.keys(last).sort((a, b) => last[b].localeCompare(last[a])).map(x => ({id: x})) : items;
+  const k = FROM ? seq.findIndex(x => x.id === it.id) : i;
+  const prev = k > 0 && seq[k - 1], next = k >= 0 && seq[k + 1], text = texts[it.id];
+  const href = x => `item.html?id=${encodeURIComponent(x.id)}${FROM ? "&from=answers" : ""}`;
   document.title = `${t("Item")} ${it.id}`;
   const on = new Set(MODELS);
 
@@ -71,8 +76,8 @@ Promise.all([getJSON("data/items.json"), getJSON("data/texts.json"), FROM ? fetc
       `<td class="small">${esc(when(a.received_at))}</td></tr>`).join("") + `</table></div>`);
   main.innerHTML = `
     <div class="itemnav"><a href="${FROM ? "answers.html" : "items.html"}">${FROM ? t("answers back") : t("all items back")}</a>
-      <span>${prev ? `<a class="btn" href="item.html?id=${prev.id}">${t("prev")}</a>` : ""} ${next ? `<a class="btn" href="item.html?id=${next.id}">${t("next")}</a>` : ""}
-      ${FROM ? "" : `<span class="small muted">${t("keys_hint")}</span>`}</span></div>
+      <span>${prev ? `<a class="btn" href="${href(prev)}">${t("prev")}</a>` : ""} ${next ? `<a class="btn" href="${href(next)}">${t("next")}</a>` : ""}
+      ${FROM ? `<span class="small muted">${k + 1} / ${seq.length}</span> ` : ""}<span class="small muted">${t("keys_hint")}</span></span></div>
     <h1>${it.id} ${it.human_review ? `<span class="tag">${t("human-review set")}</span>` : ""}</h1>
     <div class="meta"><span><b>${t("Source")}</b> ${esc(it.source)}</span><span><b>${t("Date")}</b> ${esc(it.date)}</span>
       <span><b>${t("Type")}</b> ${esc(it.type)}</span><span><b>${t("Words")}</b> ${it.words}</span>
@@ -90,8 +95,8 @@ Promise.all([getJSON("data/items.json"), getJSON("data/texts.json"), FROM ? fetc
   document.addEventListener("keydown", e => {
     if (e.target.matches("input,textarea,select")) return;
     const back = LANG === "ar" ? "ArrowRight" : "ArrowLeft", fwd = LANG === "ar" ? "ArrowLeft" : "ArrowRight";
-    if (e.key === back && prev) location.href = `item.html?id=${prev.id}`;
-    if (e.key === fwd && next) location.href = `item.html?id=${next.id}`;
+    if (e.key === back && prev) location.href = href(prev);
+    if (e.key === fwd && next) location.href = href(next);
   });
 });
 </script></body></html>
