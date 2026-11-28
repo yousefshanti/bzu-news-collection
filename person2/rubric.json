@@ -1,0 +1,19 @@
+{
+  "version": "outlet-pilot-v1",
+  "status": "provisional",
+  "approval_reference": "",
+  "leaning_score": {
+    "-2": "Strong Israeli-oriented framing: sustained, pronounced preference for Israeli perspectives in the outlet's own wording, emphasis, or source treatment across the sampled events.",
+    "-1": "Israeli-oriented framing: a recurring but limited preference for Israeli perspectives.",
+    "0": "Mixed or balanced framing: the sample provides enough relevant coverage and shows substantively mixed or even-handed framing.",
+    "1": "Palestinian-oriented framing: a recurring but limited preference for Palestinian perspectives.",
+    "2": "Strong Palestinian-oriented framing: sustained, pronounced preference for Palestinian perspectives in the outlet's own wording, emphasis, or source treatment across the sampled events."
+  },
+  "credibility_score": {
+    "1": "Very weak: repeated, material factual or attribution failures shown by specific cross-checks.",
+    "2": "Weak: significant documented failures or substantially incomplete verification across multiple items.",
+    "3": "Mixed: concrete evidence of both sound reporting practices and meaningful attribution, verification, or context deficiencies.",
+    "4": "Good: clear sourcing and qualification generally hold across the sample, with few demonstrated material problems.",
+    "5": "Strong: consistently traceable sourcing, transparent uncertainty and strong corroboration across the sample, plus observed accountability evidence when a material error is documented."
+  }
+}

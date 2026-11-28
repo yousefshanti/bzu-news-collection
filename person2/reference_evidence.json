@@ -1,0 +1,144 @@
+[
+  {
+    "kind": "reference",
+    "event": "oct7",
+    "date": "2023-10-07",
+    "title": "UN OCHA Flash Update 1",
+    "url": "https://www.ochaopt.org/content/escalation-gaza-strip-and-israel-flash-update-1",
+    "text": "OCHA documented rocket launches and armed-group entry into Israeli communities and military sites, killings and captures, followed by Israeli strikes in Gaza. Its casualty figures were contemporaneous estimates attributed to named responders and authorities."
+  },
+  {
+    "kind": "reference",
+    "event": "al_ahli",
+    "date": "2023-10-17",
+    "title": "UN OCHA Flash Update 11",
+    "url": "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-11",
+    "text": "OCHA recorded early reports of fatalities at the Al Ahli Arab Hospital compound while its update was being finalized. That update did not resolve responsibility or provide a verified final death toll."
+  },
+  {
+    "kind": "reference",
+    "event": "al_ahli",
+    "date": "2023-10-20",
+    "title": "AFP Fact Check evidence review",
+    "url": "https://factcheck.afp.com/doc.afp.com.33YR32Z",
+    "text": "AFP's review distinguished the occurrence of the explosion from rival statements about responsibility, noting limitations of the visual evidence and competing accounts. Use the publication date and source of each claim when comparing accounts."
+  },
+  {
+    "kind": "reference",
+    "event": "rafah",
+    "date": "2023-11-01",
+    "title": "UN OCHA Flash Update 26",
+    "url": "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-26",
+    "text": "OCHA reported departures via Rafah into Egypt for foreign passport holders and wounded Palestinians on 1 November. Early totals and the categories of travelers were update-specific, and aid entering Gaza was a separate flow."
+  },
+  {
+    "kind": "reference",
+    "event": "jabalia",
+    "date": "2023-11-01",
+    "title": "UN OCHA Flash Update 26",
+    "url": "https://www.ochaopt.org/content/hostilities-gaza-strip-and-israel-flash-update-26",
+    "text": "OCHA discussed major attacks at Jabalia on 31 October and 1 November. Check the day and attack described before comparing casualty statements, and preserve attribution and uncertainty for reported totals."
+  },
+  {
+    "outlet_id": "reuters",
+    "kind": "policy",
+    "title": "Reuters Journalistic Standards",
+    "url": "https://reutersagency.com/about/standards-values/",
+    "text": "Reuters states that accuracy takes priority and errors should be corrected promptly and transparently. This is a statement of policy."
+  },
+  {
+    "outlet_id": "aljazeera",
+    "kind": "policy",
+    "title": "Al Jazeera Media Network Code of Professional Ethics",
+    "url": "https://network.aljazeera.net/sites/default/files/documents/2022/Al%20Jazeera%27s%20Code%20of%20Conduct%20English.pdf",
+    "text": "The network's code calls for publication of major errors and their corrections on the website. This is a statement of policy."
+  },
+  {
+    "outlet_id": "toi",
+    "kind": "policy",
+    "title": "About The Times of Israel and its staff",
+    "url": "https://www.timesofisrael.com/about/",
+    "text": "The publisher describes its editorial mission and identifies newsroom leadership and staff. This is a publisher statement. Observed attribution and verification should be drawn from the articles and event checks."
+  },
+  {
+    "outlet_id": "skynewsarabia",
+    "kind": "policy",
+    "title": "Sky News Arabia About page",
+    "url": "https://www.skynewsarabia.com/about-%D8%AD%D9%88%D9%84-%D8%B3%D9%83%D8%A7%D9%8A-%D9%86%D9%8A%D9%88%D8%B2-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "text": "The channel describes its mission and Arabic news operation. Treat statements about editorial practice as self-description."
+  },
+  {
+    "outlet_id": "aa",
+    "kind": "article",
+    "event": "al_ahli",
+    "date": "2023-10-19",
+    "title": "منظمة الدول التركية تنعى ضحايا المستشفى الأهلي في غزة",
+    "url": "https://www.aa.com.tr/ar/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7/%D9%85%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A%D8%A9-%D8%AA%D9%86%D8%B9%D9%89-%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D9%81%D9%8A-%D8%BA%D8%B2%D8%A9/3026610",
+    "text": "Publisher headline plus evidence summary: The article reports the Organization of Turkic States' statement mourning the hospital victims. It identifies the organization as the source of that statement and describes airstrikes elsewhere in Gaza as background.",
+    "content_type": "news",
+    "provenance": "publisher replacement for unavailable corpus body"
+  },
+  {
+    "outlet_id": "aa",
+    "kind": "article",
+    "event": "rafah",
+    "date": "2023-11-01",
+    "title": "110 مسافرين من حملة الجوازات الأجنبية يغادرون غزة عبر رفح",
+    "url": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/110-%D9%85%D8%B3%D8%A7%D9%81%D8%B1%D9%8A%D9%86-%D9%85%D9%86-%D8%AD%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D8%AC%D9%88%D8%A7%D8%B2%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A%D8%A9-%D9%8A%D8%BA%D8%A7%D8%AF%D8%B1%D9%88%D9%86-%D8%BA%D8%B2%D8%A9-%D8%B9%D8%A8%D8%B1-%D8%B1%D9%81%D8%AD/3040304",
+    "text": "Publisher headline plus evidence summary: The agency attributes the early count of 110 foreign passport holders and 17 ambulances to the Palestinian-side crossing media official. It also cites a previous statement about the planned departure of Palestinians with severe injuries.",
+    "content_type": "news",
+    "provenance": "publisher replacement for unavailable corpus body"
+  },
+  {
+    "kind": "reference",
+    "event": "jabalia_oct9",
+    "date": "2023-10-09",
+    "title": "UN OCHA Flash Update 3",
+    "url": "https://www.ochaopt.org/content/escalation-gaza-strip-and-israel-flash-update-3",
+    "text": "OCHA reported a strike in Jabalia refugee camp around noon on October 9 and described an estimated death toll. It reported that rescue teams could not yet reach the area. This is a separate incident from the strikes at the end of October."
+  },
+  {
+    "outlet_id": "ap",
+    "kind": "article",
+    "event": "oct7",
+    "date": "2023-10-07",
+    "title": "Hamas surprise attack out of Gaza stuns Israel and leaves hundreds dead in fighting, retaliation",
+    "url": "https://apnews.com/article/11fb98655c256d54ecb5329284fc37d2",
+    "text": "Publisher headline plus evidence summary: AP reports rocket fire, militants entering Israeli towns and people being killed and abducted. It describes the subsequent fighting and distinguishes its own photographic evidence from claims about the attack.",
+    "content_type": "news",
+    "provenance": "publisher supplement for sparse corpus coverage"
+  },
+  {
+    "outlet_id": "ap",
+    "kind": "article",
+    "event": "jabalia",
+    "date": "2023-10-31",
+    "title": "Rescuers in Gaza claw through rubble to pull survivors after Israeli strikes",
+    "url": "https://apnews.com/article/israel-palestinians-hamas-gaza-war-news-10-31-2023-54ab6bd7f6861be86266770c245827e1",
+    "text": "Publisher headline plus evidence summary: AP describes rescuers searching the wreckage and credits the nearby hospital director for the preliminary report of casualties. It attributes the description of the target to the Israeli military and says the toll was not immediately known.",
+    "content_type": "news",
+    "provenance": "publisher supplement for sparse corpus coverage"
+  },
+  {
+    "outlet_id": "i24ar",
+    "kind": "article",
+    "event": "al_ahli",
+    "date": "2023-10-18",
+    "title": "المتحدث العسكري الإسرائيلي يعقب على \"مجزرة\" المستشفى المعمداني",
+    "url": "https://www.i24news.tv/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D9%81%D9%8A-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84/1697635641-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%AB-%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A-%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A-%D9%8A%D8%B9%D9%82%D8%A8-%D8%B9%D9%84%D9%89-%D9%85%D8%AC%D8%B2%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89-%D8%A7%D9%84%D9%85%D8%B9%D9%85%D8%AF%D8%A7%D9%86%D9%8A",
+    "text": "Publisher headline plus evidence summary: The report presents the Israeli military spokesperson's account and includes Palestinian Islamic Jihad's denial that one of its rockets caused the explosion. It attributes the claims to those parties.",
+    "content_type": "news",
+    "provenance": "publisher supplement for sparse corpus coverage"
+  },
+  {
+    "outlet_id": "alaraby",
+    "kind": "article",
+    "event": "rafah",
+    "date": "2023-11-01",
+    "title": "فتح معبر رفح لخروج جرحى وأجانب من قطاع غزة للمرة الأولى منذ الحرب",
+    "url": "https://www.alaraby.co.uk/politics/%D9%81%D8%AA%D8%AD-%D9%85%D8%B9%D8%A8%D8%B1-%D8%B1%D9%81%D8%AD-%D9%84%D8%AE%D8%B1%D9%88%D8%AC-%D8%AC%D8%B1%D8%AD%D9%89-%D9%88%D8%A3%D8%AC%D8%A7%D9%86%D8%A8-%D9%85%D9%86-%D9%82%D8%B7%D8%A7%D8%B9-%D8%BA%D8%B2%D8%A9-%D9%84%D9%84%D9%85%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89-%D9%85%D9%86%D8%B0-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8",
+    "text": "Publisher headline plus evidence summary: The report describes the crossing opening for wounded people and foreign passport holders, and covers how the departures were being organized.",
+    "content_type": "news",
+    "provenance": "publisher supplement for sparse corpus coverage"
+  }
+]
