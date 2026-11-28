@@ -66,6 +66,7 @@ def md(text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="main")
+    ap.add_argument("--public", action="store_true", help="build only the blind labeling page into public_label/dist")
     a = ap.parse_args()
     key = {r["id"]: r for r in csv.DictReader(open(P1 / "data/sample_key.csv"))}
     texts = {json.loads(l)["id"]: json.loads(l)["text"] for l in open(P1 / "data/sample_blind.jsonl", encoding="utf-8")}
@@ -73,6 +74,8 @@ def main():
     recs = {m: analyze.final_records(m, a.run, "v1") for m in analyze.TEACHERS}
     human = [l.strip() for l in open(P1 / "data/human_review_ids.txt") if l.strip()]
     hset = set(human)
+    if a.public:
+        return build_public(human, texts)
 
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -139,6 +142,33 @@ def main():
         if f.is_file() and SECRET.search(f.read_text(encoding="utf-8", errors="ignore")):
             sys.exit(f"secret-like string in {f}")
     print(f"built {sum(1 for f in DIST.rglob('*') if f.is_file())} files; items {len(items)}; blind {len(human)}; arbitration {len(arb)}")
+
+
+PUB = P1 / "public_label"
+PUBLIC_FILES = ["style.css", "i18n.js", "prompt_v1_ar.txt", "robots.txt", "label/index.html"]
+
+
+def build_public(human, texts):
+    """Public labeling site: the blind 150 texts and guidelines only. No model labels, no arbitration, no Display pages."""
+    dist = PUB / "dist"
+    if dist.exists():
+        shutil.rmtree(dist)
+    (dist / "label").mkdir(parents=True)
+    for f in PUBLIC_FILES:
+        shutil.copy(SITE / "src" / f, dist / f)
+    (dist / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=label/">', encoding="utf-8")
+    guide = annotate.load_prompt("v1")[1].split("{article_text}")[0].strip()
+    labels = {q: v for q, v in analyze.Q.items()}
+    json.dump({"blind": [{"id": i, "text": texts[i]} for i in human], "arbitration": [], "guide": guide,
+               "labels": labels, "conf": annotate.CONF, "submit": True},
+              open(dist / "label/data.json", "w", encoding="utf-8"), ensure_ascii=False)
+    # the submit function validates against this (committed; rebuilt here so it never drifts)
+    json.dump({"ids": human, "labels": labels, "conf": annotate.CONF},
+              open(PUB / "api/_allowed.json", "w", encoding="utf-8"), indent=1)
+    for f in dist.rglob("*"):
+        if f.is_file() and SECRET.search(f.read_text(encoding="utf-8", errors="ignore")):
+            sys.exit(f"secret-like string in {f}")
+    print(f"public: built {sum(1 for f in dist.rglob('*') if f.is_file())} files; blind {len(human)}")
 
 
 if __name__ == "__main__":

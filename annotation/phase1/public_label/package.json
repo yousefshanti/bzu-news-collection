@@ -1,0 +1,12 @@
+{
+  "name": "bzu-label-public",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "export": "node export.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
