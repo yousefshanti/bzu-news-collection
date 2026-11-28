@@ -111,7 +111,7 @@ async function sendAll() {
 
 function header() {
   const n = doneCount(), N = D.blind.length;
-  $("count").textContent = `${Math.min(pos + 1, N)} ${t("of")} ${N}`;
+  $("count").textContent = `✓ ${n} ${t("of")} ${N}`;
   $("prog").style.width = `${100 * n / N}%`;
   const a = store.answers[D.blind[pos]?.id];
   $("state").textContent = a ? t(a.sent ? "pub_sent" : "pub_pending") : "";
@@ -166,6 +166,14 @@ fetch("data.json").then(r => r.json()).then(d => {
   }).catch(() => {});
   $("save").onclick = save;
   $("prev").onclick = () => { if (pos > 0) { pos--; render(); window.scrollTo(0, 0); } };
+  // each browser gets its own random article order (kept), so partial work spreads over all articles
+  const byId = Object.fromEntries(D.blind.map(x => [x.id, x]));
+  if (!Array.isArray(store.order) || store.order.length !== D.blind.length || !store.order.every(i => byId[i])) {
+    const o = D.blind.map(x => x.id);
+    for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+    store.order = o; persist();
+  }
+  D.blind = store.order.map(i => byId[i]);
   const first = D.blind.findIndex(x => !store.answers[x.id]);
   pos = first < 0 ? D.blind.length : first;
   render(); sendAll();
