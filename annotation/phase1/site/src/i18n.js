@@ -64,7 +64,7 @@ const AR = {
   "Main-run cost per model ($)": "تكلفة التشغيل الرئيسي لكل نموذج ($)", "requests": "الطلبات", "input tokens": "رموز الإدخال", "output tokens": "رموز الإخراج", "cost ($)": "التكلفة ($)",
   "Sources with most opposite-side splits": "المصادر الأكثر انقساماً بين جانبين متعاكسين",
   // form answers
-  "Form answers": "إجابات النموذج العام", "Loading…": "جارٍ التحميل…", "Answers": "الإجابات", "Labelers": "المشاركون", "Articles answered": "مقالات أُجيب عنها",
+  "Form answers": "إجابات النموذج العام", "Download CSV": "تنزيل CSV", "Loading…": "جارٍ التحميل…", "Answers": "الإجابات", "Labelers": "المشاركون", "Articles answered": "مقالات أُجيب عنها",
   "Last answer": "آخر إجابة", "First answer": "أول إجابة", "No answers yet.": "لا توجد إجابات بعد.", "Per article": "حسب المقال", "Per labeler": "حسب المشارك",
   "Labeler": "المشارك", "Received": "وقت الاستلام", "All answers (newest first)": "كل الإجابات (الأحدث أولاً)", "Could not load answers": "تعذّر تحميل الإجابات",
   "answers_note": "إجابات الموقع العام bzu-label.vercel.app، تُقرأ مباشرة من مخزن Blob الخاص. المشارك = أول ٨ أحرف من رقمه العشوائي.",

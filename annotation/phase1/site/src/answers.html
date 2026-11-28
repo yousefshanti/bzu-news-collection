@@ -4,6 +4,7 @@
 <body><header></header><main>
 <h1 data-t="Form answers">Form answers</h1>
 <p class="small muted" data-t="answers_note"></p>
+<p><button id="csv" disabled data-t="Download CSV">Download CSV</button></p>
 <div id="tiles" class="tiles"></div>
 <div id="out"><p class="muted" data-t="Loading…">Loading…</p></div>
 </main>
@@ -17,6 +18,13 @@ const mode = (xs) => { const c = count(xs.filter(Boolean)); const k = Object.key
 const when = s => s ? new Date(s).toLocaleString() : "–";
 
 Promise.all([fetch("api/answers").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), getJSON("data/report.json")]).then(([A, R]) => {
+  // same columns as public_label/export.mjs; BOM so Excel reads UTF-8
+  const cols = ["labeler_id", "task", "id", "q0_relevance", "q1_interest", "q1_confidence", "q2_framing", "q2_confidence", "saved_at", "received_at"];
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const csv = "\ufeff" + [cols, ...A.map(a => [a.labeler_id, "blind", a.id, a.q0, a.q1, a.q1c, a.q2, a.q2c, a.saved_at, a.received_at])].map(r => r.map(q).join(",")).join("\n") + "\n";
+  const btn = document.getElementById("csv");
+  btn.disabled = !A.length;
+  btn.onclick = () => { const u = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); const l = document.createElement("a"); l.href = u; l.download = "labels_public.csv"; l.click(); URL.revokeObjectURL(u); };
   const tile = (v, l, sub = "") => `<div class="tile"><div class="tv">${v}</div><div class="tl">${t(l)}</div>${sub ? `<div class="ts">${sub}</div>` : ""}</div>`;
   const byItem = Object.groupBy(A, a => a.id), byLab = Object.groupBy(A, a => a.labeler_id);
   const last = A.map(a => a.received_at).sort().at(-1);
