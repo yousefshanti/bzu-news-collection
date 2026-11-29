@@ -1,0 +1,33 @@
+{
+  "version": "person1-2026-11-29",
+  "status": "approved",
+  "approval_reference": "Person 1's 29 November 2026 rubric supplied by the user for this run, pages 3–7. Supervisor discussion questions remain open.",
+  "schema": "weighted-credibility-v1",
+  "leaning": {
+    "strong_israeli": {"score": -2, "definition": "Consistent and pronounced adoption of Israeli narratives in the outlet's editorial wording, story selection or treatment of perspectives. The Palestinian side tends to receive little or unfavorable coverage."},
+    "lean_israeli": {"score": -1, "definition": "Recurring but limited Israeli-oriented framing. The reporting can be restrained and sometimes presents Palestinian perspectives."},
+    "neutral": {"score": 0, "definition": "Sufficient evidence shows even-handed coverage or genuinely mixed framing, including shifts across stories. Note the distinction in the evidence."},
+    "lean_palestinian": {"score": 1, "definition": "Recurring but limited Palestinian-oriented framing. The reporting can be restrained and sometimes presents Israeli perspectives."},
+    "strong_palestinian": {"score": 2, "definition": "Consistent and pronounced adoption of Palestinian narratives in the outlet's editorial wording, story selection or treatment of perspectives. The Israeli side tends to receive little or unfavorable coverage."},
+    "insufficient_info": {"score": null, "definition": "The supplied evidence cannot support a directional or midpoint judgment."}
+  },
+  "credibility_weights_percent": {
+    "cred_accuracy": 40,
+    "cred_sourcing": 25,
+    "cred_transparency": 20,
+    "cred_news_vs_opinion": 15
+  },
+  "credibility_criteria": {
+    "cred_accuracy": "Factual accuracy, corroboration, qualification of uncertainty, and observed corrections when errors are documented.",
+    "cred_sourcing": "Clear attribution of claims and evidence, identifiable source types, and original or on-the-ground reporting when observed.",
+    "cred_transparency": "Verifiable disclosure of ownership and funding, and access to a published corrections policy. Distinguish outlet disclosure from facts reported by other sources.",
+    "cred_news_vs_opinion": "Separation or labeling of opinion and news, and whether headlines and presentation match the underlying reporting."
+  },
+  "credibility_levels": {
+    "1": "Very low: recurrent fabricated or propagandistic reporting and no observed corrections where required.",
+    "2": "Low: frequent unsupported claims, opinion presented as news, or documented errors left uncorrected.",
+    "3": "Mixed: documented reporting alongside meaningful support, headline, or correction deficiencies.",
+    "4": "High: generally accurate and traceably sourced reporting with few observed errors and corrections where evidenced.",
+    "5": "Very high: original, corroborated reporting, with rare errors corrected promptly and transparently where evidenced."
+  }
+}

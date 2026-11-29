@@ -1,0 +1,122 @@
+{
+  "leaning": {
+    "eligible_outlets": 30,
+    "fleiss_kappa": 0.370787,
+    "pairwise": [
+      {
+        "models": [
+          "openai/gpt-6-luna",
+          "google/gemini-3.8-flash"
+        ],
+        "eligible_outlets": 35,
+        "cohen_kappa": 0.366834,
+        "quadratic_weighted_kappa": 0.820921
+      },
+      {
+        "models": [
+          "openai/gpt-6-luna",
+          "deepseek/deepseek-v4.1-flash"
+        ],
+        "eligible_outlets": 33,
+        "cohen_kappa": 0.483703,
+        "quadratic_weighted_kappa": 0.769231
+      },
+      {
+        "models": [
+          "openai/gpt-6-luna",
+          "anthropic/claude-haiku-5.5"
+        ],
+        "eligible_outlets": 31,
+        "cohen_kappa": 0.513552,
+        "quadratic_weighted_kappa": 0.831272
+      },
+      {
+        "models": [
+          "google/gemini-3.8-flash",
+          "deepseek/deepseek-v4.1-flash"
+        ],
+        "eligible_outlets": 33,
+        "cohen_kappa": 0.301003,
+        "quadratic_weighted_kappa": 0.820601
+      },
+      {
+        "models": [
+          "google/gemini-3.8-flash",
+          "anthropic/claude-haiku-5.5"
+        ],
+        "eligible_outlets": 31,
+        "cohen_kappa": 0.297333,
+        "quadratic_weighted_kappa": 0.838887
+      },
+      {
+        "models": [
+          "deepseek/deepseek-v4.1-flash",
+          "anthropic/claude-haiku-5.5"
+        ],
+        "eligible_outlets": 30,
+        "cohen_kappa": 0.585253,
+        "quadratic_weighted_kappa": 0.780059
+      }
+    ]
+  },
+  "credibility": {
+    "eligible_outlets": 13,
+    "fleiss_kappa": 0.189084,
+    "pairwise": [
+      {
+        "models": [
+          "openai/gpt-6-luna",
+          "google/gemini-3.8-flash"
+        ],
+        "eligible_outlets": 32,
+        "cohen_kappa": 0.271693,
+        "quadratic_weighted_kappa": 0.481229
+      },
+      {
+        "models": [
+          "openai/gpt-6-luna",
+          "deepseek/deepseek-v4.1-flash"
+        ],
+        "eligible_outlets": 31,
+        "cohen_kappa": 0.038186,
+        "quadratic_weighted_kappa": 0.235294
+      },
+      {
+        "models": [
+          "openai/gpt-6-luna",
+          "anthropic/claude-haiku-5.5"
+        ],
+        "eligible_outlets": 13,
+        "cohen_kappa": 0.071429,
+        "quadratic_weighted_kappa": 0.395349
+      },
+      {
+        "models": [
+          "google/gemini-3.8-flash",
+          "deepseek/deepseek-v4.1-flash"
+        ],
+        "eligible_outlets": 34,
+        "cohen_kappa": 0.347826,
+        "quadratic_weighted_kappa": 0.59588
+      },
+      {
+        "models": [
+          "google/gemini-3.8-flash",
+          "anthropic/claude-haiku-5.5"
+        ],
+        "eligible_outlets": 14,
+        "cohen_kappa": 0.086957,
+        "quadratic_weighted_kappa": 0.603774
+      },
+      {
+        "models": [
+          "deepseek/deepseek-v4.1-flash",
+          "anthropic/claude-haiku-5.5"
+        ],
+        "eligible_outlets": 13,
+        "cohen_kappa": 0.635514,
+        "quadratic_weighted_kappa": 0.757764
+      }
+    ]
+  }
+}
