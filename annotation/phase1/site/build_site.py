@@ -82,6 +82,20 @@ def main():
     (DIST / "data").mkdir(parents=True)
     (DIST / "label").mkdir()
 
+    outlet_scores_path = P1.parents[1] / "person2" / "outlet_scores.csv"
+    if outlet_scores_path.is_file():
+        columns = (
+            "outlet", "valid_responses", "leaning_score",
+            "leaning_agreement_pct", "leaning_rated_models", "leaning_review",
+            "credibility_score", "credibility_agreement_pct",
+            "credibility_rated_models", "credibility_review",
+        )
+        with outlet_scores_path.open(encoding="utf-8-sig", newline="") as f:
+            rows = [{column: row[column] for column in columns} for row in csv.DictReader(f)]
+        (DIST / "data" / "person2_results.json").write_text(
+            json.dumps(rows, ensure_ascii=False), encoding="utf-8"
+        )
+
     # ---- Display data
     items = []
     for i, k in key.items():
