@@ -3,6 +3,52 @@
 <meta name="robots" content="noindex, nofollow"><title>Summaries</title><link rel="stylesheet" href="style.css"></head>
 <body><header></header><main>
 <h1 data-t="Per-source and per-model summaries">Per-source and per-model summaries</h1>
+
+<section id="outlet-evaluation" aria-labelledby="outlet-evaluation-title">
+  <h2 id="outlet-evaluation-title">Outlet evaluation (Person 2)</h2>
+  <p id="outlet-evaluation-status" class="muted small" role="status">Loading outlet results…</p>
+  <div id="outlet-evaluation-table"></div>
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const text = (en, ar) => LANG === "ar" ? ar : en;
+  const status = document.getElementById("outlet-evaluation-status");
+  document.getElementById("outlet-evaluation-title").textContent =
+    text("Outlet evaluation (Person 2)", "تقييم القنوات (الشخص الثاني)");
+
+  const score = value => value === ""
+    ? text("Unrated", "غير مقيّم")
+    : Number(value).toFixed(2);
+  const agreement = (percentage, count) => percentage === ""
+    ? "—"
+    : `${Number(percentage)}% (${count} ${text("rated", "قيّموا")})`;
+
+  getJSON("data/person2_results.json").then(rows => {
+    const valid = rows.reduce((total, row) => total + Number(row.valid_responses), 0);
+    status.textContent = text(
+      `${rows.length} outlets · ${valid} valid responses. Leaning: −2 Israeli-oriented to +2 Palestinian-oriented. Credibility: 1–5.`,
+      `${rows.length} قناة · ${valid} إجابة صالحة. الميول: من −2 نحو إسرائيل إلى +2 نحو فلسطين. المصداقية: من 1 إلى 5.`
+    );
+    document.getElementById("outlet-evaluation-table").innerHTML = table(
+      [
+        text("Outlet", "القناة"), text("Leaning", "الميول"),
+        text("Credibility", "المصداقية"), text("Leaning agreement", "اتفاق الميول"),
+        text("Credibility agreement", "اتفاق المصداقية"), text("Review", "المراجعة")
+      ],
+      rows.map(row => [
+        row.outlet, score(row.leaning_score), score(row.credibility_score),
+        agreement(row.leaning_agreement_pct, row.leaning_rated_models),
+        agreement(row.credibility_agreement_pct, row.credibility_rated_models),
+        row.leaning_review === "yes" || row.credibility_review === "yes"
+          ? text("Flagged", "تحتاج مراجعة") : "—"
+      ])
+    );
+  }).catch(() => {
+    status.textContent = text("Outlet results are unavailable.", "نتائج تقييم القنوات غير متاحة.");
+  });
+});
+</script>
+
 <p class="muted small" id="note"></p>
 <div id="out"></div>
 </main>
