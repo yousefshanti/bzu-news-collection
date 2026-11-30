@@ -63,6 +63,32 @@ def md(text):
     return "\n".join(out)
 
 
+def export_outlet_inputs(source_dir, data_dir):
+    registry_path = source_dir / "outlets.csv"
+    evidence_path = source_dir / "evidence.jsonl"
+    if not (registry_path.is_file() and evidence_path.is_file()):
+        return
+
+    with registry_path.open(encoding="utf-8-sig", newline="") as handle:
+        outlets = list(csv.DictReader(handle))
+    with evidence_path.open(encoding="utf-8") as handle:
+        packets = {packet["outlet_id"]: packet["evidence"] for packet in map(json.loads, handle)}
+    if {outlet["outlet_id"] for outlet in outlets} != packets.keys():
+        raise ValueError("Outlet register and evidence packets have different outlet IDs.")
+
+    fields = ("outlet_id", "outlet", "edition_language", "country_or_base",
+              "operator_or_owner", "funding", "evidence_note")
+    evidence_fields = ("id", "kind", "event", "date", "title", "url",
+                       "additional_url", "text", "agency_credit", "provenance")
+    rows = [
+        {**{field: outlet[field] for field in fields},
+         "evidence": [{field: item[field] for field in evidence_fields if field in item}
+                      for item in packets[outlet["outlet_id"]]]}
+        for outlet in outlets
+    ]
+    (data_dir / "person2_inputs.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="main")
@@ -82,7 +108,9 @@ def main():
     (DIST / "data").mkdir(parents=True)
     (DIST / "label").mkdir()
 
-    outlet_scores_path = P1.parents[1] / "person2" / "outlet_scores.csv"
+    person2_dir = P1.parents[1] / "person2"
+    export_outlet_inputs(person2_dir, DIST / "data")
+    outlet_scores_path = person2_dir / "outlet_scores.csv"
     if outlet_scores_path.is_file():
         columns = (
             "outlet", "valid_responses", "leaning_score",
@@ -173,7 +201,8 @@ def build_public(human, texts):
     shutil.copy(PUB / "src/index.html", dist / "index.html")
     guide = annotate.load_prompt("v1")[1].split("{article_text}")[0].strip()
     labels = {q: v for q, v in analyze.Q.items()}
-    json.dump({"blind": [{"id": i, "text": texts[i]} for i in human], "guide": guide, "labels": labels, "conf": annotate.CONF},
+    json.dump({"blind": [{"id": i, "text": texts[i]} for i in human], "guide": guide,
+               "labels": labels, "conf": annotate.CONF},
               open(dist / "data.json", "w", encoding="utf-8"), ensure_ascii=False)
     # the submit function validates against this (committed; rebuilt here so it never drifts)
     json.dump({"ids": human, "labels": labels, "conf": annotate.CONF},
