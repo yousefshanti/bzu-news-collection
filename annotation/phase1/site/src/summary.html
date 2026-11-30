@@ -7,6 +7,7 @@
 <section id="outlet-evaluation" aria-labelledby="outlet-evaluation-title">
   <h2 id="outlet-evaluation-title">Outlet evaluation (Person 2)</h2>
   <p id="outlet-evaluation-status" class="muted small" role="status">Loading outlet results…</p>
+  <p class="small"><a href="#outlet-inputs" id="outlet-inputs-link">See the input data</a></p>
   <div id="outlet-evaluation-table"></div>
 </section>
 <script>
@@ -49,11 +50,31 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+<section id="outlet-inputs" aria-labelledby="outlet-inputs-title">
+  <h2 id="outlet-inputs-title">Input data used for outlet evaluation</h2>
+  <p class="muted small" id="outlet-inputs-status" role="status">Loading input data…</p>
+  <div id="outlet-inputs-browser" hidden>
+    <div class="filters">
+      <label for="outlet-inputs-select">
+        <span id="outlet-inputs-label">Choose an outlet</span>
+        <select id="outlet-inputs-select"></select>
+      </label>
+    </div>
+    <div id="outlet-inputs-record"></div>
+    <p class="small">
+      <a href="https://github.com/yousefshanti/bzu-news-collection/blob/main/person2/outlets.csv" id="outlet-register-link">Outlet register</a>
+      ·
+      <a href="https://github.com/yousefshanti/bzu-news-collection/blob/main/person2/evidence.jsonl" id="outlet-packets-link">Full evidence packets</a>
+    </p>
+  </div>
+</section>
+
 <p class="muted small" id="note"></p>
 <div id="out"></div>
 </main>
 <script src="i18n.js"></script>
 <script src="common.js"></script>
+<script src="outlet_inputs.js"></script>
 <script>
 nav("summary.html");
 applyLang();
