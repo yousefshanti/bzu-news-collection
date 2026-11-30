@@ -201,8 +201,7 @@ def build_public(human, texts):
     shutil.copy(PUB / "src/index.html", dist / "index.html")
     guide = annotate.load_prompt("v1")[1].split("{article_text}")[0].strip()
     labels = {q: v for q, v in analyze.Q.items()}
-    json.dump({"blind": [{"id": i, "text": texts[i]} for i in human], "guide": guide,
-               "labels": labels, "conf": annotate.CONF},
+    json.dump({"blind": [{"id": i, "text": texts[i]} for i in human], "guide": guide, "labels": labels, "conf": annotate.CONF},
               open(dist / "data.json", "w", encoding="utf-8"), ensure_ascii=False)
     # the submit function validates against this (committed; rebuilt here so it never drifts)
     json.dump({"ids": human, "labels": labels, "conf": annotate.CONF},
