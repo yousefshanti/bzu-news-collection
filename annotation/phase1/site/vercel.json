@@ -3,6 +3,10 @@
   "outputDirectory": "dist",
   "installCommand": "npm install",
   "framework": null,
+  "rewrites": [
+    { "source": "/api/auth/(.*)", "destination": "/api/accounts?path=/api/auth/$1" },
+    { "source": "/api/accounts/(.*)", "destination": "/api/accounts?path=/api/accounts/$1" }
+  ],
   "headers": [
     { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
   ]

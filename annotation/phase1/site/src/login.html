@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Sign in</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="login.css"></head>
+<body><header><b data-t="BZU Phase 1 annotation"></b><span id="langsw" style="margin-inline-start:auto"></span></header><main id="gate"></main>
+<script src="i18n.js"></script>
+<script>const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));</script>
+<script src="login.js"></script>
+<script>
+applyLang();
+document.title = t("acc_in");
+document.getElementById("langsw").innerHTML = langSwitch();
+accountGate(document.getElementById("gate"), ["admin"], () => {
+  // only ever go to a page of this site
+  const to = new URL(new URLSearchParams(location.search).get("next") || "/dashboard.html", location.origin);
+  location.replace(to.origin === location.origin ? to.href : "/dashboard.html");
+});
+</script></body></html>

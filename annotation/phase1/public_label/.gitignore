@@ -3,5 +3,4 @@ node_modules/
 .vercel/
 .env*
 labels_public.csv
-labels_expert.csv
 .vercel

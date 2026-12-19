@@ -68,6 +68,13 @@ const AR = {
   "Last answer": "آخر إجابة", "First answer": "أول إجابة", "No answers yet.": "لا توجد إجابات بعد.", "Per article": "حسب المقال", "Per labeler": "حسب المشارك",
   "Labeler": "المشارك", "Received": "وقت الاستلام", "All answers (newest first)": "كل الإجابات (الأحدث أولاً)", "Could not load answers": "تعذّر تحميل الإجابات",
   "answers_note": "إجابات الموقع العام bzu-label.vercel.app، تُقرأ مباشرة من مخزن Blob الخاص. المشارك = أول ٨ أحرف من رقمه العشوائي.",
+  // admin
+  "Admin": "الإدارة", "Sign out": "تسجيل الخروج", "Accounts": "الحسابات", "Experts": "الخبراء", "Reviews": "التقييمات", "Progress per expert": "تقدّم كل خبير",
+  "Name": "الاسم", "Email": "البريد الإلكتروني", "Sign-in method": "طريقة الدخول", "Joined": "تاريخ التسجيل", "Role": "الصلاحية", "Password link": "رابط كلمة المرور", "Create link": "إنشاء رابط",
+  expert: "خبير", admin: "مشرف", blocked: "محظور", "Reviewed": "قيّم", "Last review": "آخر تقييم", "Agreement with experts": "التوافق مع الخبراء",
+  "Answers from": "مصدر الإجابة", "Humans": "البشر", "No reviews yet.": "لا توجد تقييمات بعد.", "Email and password": "بريد وكلمة مرور", "Copied": "تم النسخ", "Could not save": "تعذّر الحفظ",
+  admin_accounts: "يمكن لأي شخص إنشاء حساب، ويصبح خبيراً مباشرة. الخبير يدخل صفحة تقييم الخبراء فقط، والمشرف يدخل لوحة المعلومات أيضاً. حظر الحساب يستبعد تقييماته من النتائج. البريد في حسابات كلمة المرور غير مؤكَّد: تأكد من صاحب الحساب قبل جعله مشرفاً.",
+  admin_match: "نسبة الإجابات التي تطابق اختيار الخبير (المطابقة / الكل). تُحسب كل إجابة بشرية على حدة، ولا تُحتسب تقييمات الحسابات المحظورة.", admin_link: "أرسل هذا الرابط لصاحب الحساب فقط. يعمل مرة واحدة خلال ٢٤ ساعة:",
   // prompt
   "Prompt": "التعليمات", "Annotation prompt (v1)": "تعليمات التوسيم (v1)", "Side by side": "جنباً إلى جنب",
   "prompt_note": "تلقّت كل النماذج النسخة الإنجليزية دون تعديل. النص العربي ترجمة مرجعية للقرّاء ولم يُرسَل لأي نموذج.",
@@ -75,7 +82,9 @@ const AR = {
   "Item": "مادة", "Model answers compared": "مقارنة إجابات النماذج", "Highlight evidence from": "إبراز أدلة", "Reasoning and evidence": "التعليل والأدلة",
   "not exact": "غير مطابق حرفياً", "keys_hint": "استخدم مفاتيح الأسهم للتنقل",
 };
-const EN = {kappa_note: "Kappa: 1 = perfect agreement, 0 = chance level. Q1 and Q2 use items where all 4 models gave a label.",
+const EN = {admin_accounts: "Anyone can create an account and is an expert at once. An expert can open only the expert review page; an admin can also open this dashboard. Blocking an account leaves its reviews out of the results. Emails of password accounts are not verified: make sure you know who it is before making someone an admin.",
+  admin_match: "Share of answers that match the expert's choice (matching / all). Each human answer counts separately; reviews by blocked accounts are left out.", admin_link: "Send this link only to the account's owner. It works once, within 24 hours:",
+  kappa_note: "Kappa: 1 = perfect agreement, 0 = chance level. Q1 and Q2 use items where all 4 models gave a label.",
   q2dist_note: "Shares of the items each model labelled on Q2.", arb_note: "An item is a candidate when the 4 models disagree on at least one question. Arbitration has not been run.",
   prompt_note: "All models received the English version, unchanged. The Arabic text is a reference translation for readers; it was never sent to a model.",
   keys_hint: "Use the arrow keys to move", click_note: "Click any row to open the article page: human answers first, then the model answers.", "answers back": "← Form answers", answers_note: "Answers from the public site bzu-label.vercel.app, read live from the private Blob store. Labeler = first 8 characters of the random labeler id.", Item: "Item", "all items back": "← All items", prev: "← Previous", next: "Next →"};

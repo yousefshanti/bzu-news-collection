@@ -49,6 +49,3 @@ button:disabled{opacity:.4;cursor:default}
 .opts .voted span{flex-direction:column}
 .by b{font-size:.78rem;font-weight:600;line-height:1.5;border-radius:999px;padding:1px 9px;white-space:nowrap}
 .by .human{background:#fdebd8;color:#7a3e00}.by .model{background:#e3ecfa;color:#1c4a8a}
-.login{max-width:420px;margin:48px auto}.login label{display:block;font-weight:600;margin-bottom:8px}
-.login input{font:inherit;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase;width:100%;min-height:46px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:12px}
-.login button{width:100%}

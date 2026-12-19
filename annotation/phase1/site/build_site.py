@@ -188,7 +188,7 @@ def main():
 
 
 PUB = P1 / "public_label"
-PUBLIC_FILES = ["i18n.js", "prompt_v1_ar.txt", "robots.txt"]
+PUBLIC_FILES = ["i18n.js", "login.css", "login.js", "prompt_v1_ar.txt", "robots.txt"]
 
 
 def write_models(human, lab):

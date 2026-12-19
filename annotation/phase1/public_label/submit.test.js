@@ -24,14 +24,23 @@ test('public build has only the blind texts', () => {
   assert.deepEqual(Object.keys(d).sort(), ['blind', 'conf', 'guide', 'labels']);
   assert.deepEqual(Object.keys(d.blind[0]).sort(), ['id', 'text']);
   assert.deepEqual(readdirSync('dist').sort(), ['data.json', 'expert.html', 'i18n.js', 'index.html',
-    'prompt_v1_ar.txt', 'pub.css', 'pub.js', 'robots.txt']);
+    'login.css', 'login.js', 'prompt_v1_ar.txt', 'pub.css', 'pub.js', 'robots.txt']);
 });
-test('expert API refuses a missing or malformed ID', async () => {
-  for (const id of ['', 'x', '../../AB', 'ABCDEFG0']) {
-    const headers = { 'x-expert-id': id };
-    assert.equal((await GET(new Request('http://x/', { headers }))).status, 401);
-    assert.equal((await POST(new Request('http://x/', { method: 'POST', headers, body: '{}' }))).status, 401);
-  }
+test('expert API needs a signed-in, unblocked account', async () => {
+  const real = globalThis.fetch;
+  const as = async user => {
+    globalThis.fetch = async () => user === 'down' ? Promise.reject(new Error('down')) : Response.json(user && { user });
+    return Promise.all([GET(new Request('http://x/')), POST(new Request('http://x/', { method: 'POST', body: '{}' }))]).then(r => r.map(x => x.status));
+  };
+  try {
+    assert.deepEqual(await as(null), [401, 401]);
+    assert.deepEqual(await as({ id: 'a', role: 'blocked' }), [403, 403]);
+    assert.deepEqual(await as('down'), [503, 503]);
+  } finally { globalThis.fetch = real; }
+});
+test('files shared with the dashboard are equal', () => {
+  for (const f of ['_accounts.js', '_blob.js', 'accounts.js'])
+    assert.equal(readFileSync(`api/${f}`, 'utf8'), readFileSync(`../site/api/${f}`, 'utf8'), f);
 });
 test('tally counts labels and skips empty answers', () =>
   assert.deepEqual(tally([{ q0: 'relevant', q1: 'neutral', q2: 'neutral' }, { q0: 'not_relevant', q1: '', q2: '' }]),

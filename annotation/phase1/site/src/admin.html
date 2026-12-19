@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Admin</title><link rel="stylesheet" href="style.css"></head>
+<body><header></header><main>
+<h1 data-t="Admin">Admin</h1>
+<p id="msg" role="status"></p>
+<div id="out"><p class="muted" data-t="Loading…">Loading…</p></div>
+</main>
+<script src="i18n.js"></script>
+<script src="common.js"></script>
+<script>
+nav("admin.html");
+applyLang();
+const ROLES = ["expert", "admin", "blocked"], $ = id => document.getElementById(id);
+const when = s => s ? new Date(s).toLocaleString() : "–";
+const load = u => fetch(u).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
+const post = (u, body) => fetch(u, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body)}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+let U, R, items, total, me;
+
+// every human and model answer an expert judged: [review, "human" | "model", who, {q0, q1, q2}]
+const judged = reviews => reviews.flatMap(r => [
+  ...r.human.map(a => [r, "human", a.labeler_id, a]),
+  ...MODELS.map(m => { const x = items[r.id].models[m], v = q => ["NA", undefined, null].includes(x[q]) ? "" : x[q]; return [r, "model", m, {q0: v(QS[0]), q1: v(QS[1]), q2: v(QS[2])}]; }),
+]);
+// 1 = same label as the expert, 0 = not, "" = the expert says the question does not apply
+const match = (r, a, q) => r[q] ? Number(r[q] === a[q]) : "";
+
+function render() {
+  const role = Object.fromEntries(U.map(u => [u.id, u.role])), reviews = R.filter(r => role[r.user_id] !== "blocked");
+  const by = Object.groupBy(R, r => r.user_id), n = x => U.filter(u => u.role === x).length;
+  const tile = (v, l) => `<div class="tile"><div class="tv">${v}</div><div class="tl">${t(l)}</div></div>`;
+  const how = m => (m || "").split(",").map(x => x === "google" ? "Google" : t("Email and password")).join(" + ");
+  let h = `<div class="tiles">${tile(n("expert"), "Experts")}${tile(reviews.length, "Reviews")}</div>`;
+  h += `<section class="panel"><h2>${t("Accounts")}</h2><p class="small muted">${t("admin_accounts")}</p><div class="tw"><table><tr>${["Name", "Email", "Sign-in method", "Joined", "Role", "Password link"].map(x => `<th>${t(x)}</th>`).join("")}</tr>
+    ${U.map(u => `<tr><td>${esc(u.name)}</td><td dir="ltr">${esc(u.email)}</td><td>${how(u.methods)}</td><td>${when(u.createdAt)}</td>
+      <td><select data-id="${esc(u.id)}" aria-label="${esc(`${t("Role")}: ${u.name}`)}" ${u.id === me ? "disabled" : ""}>${ROLES.map(r => `<option value="${r}" ${r === u.role ? "selected" : ""}>${t(r)}</option>`).join("")}</select></td>
+      <td><button data-link="${esc(u.id)}" aria-label="${esc(`${t("Create link")}: ${u.name}`)}">${t("Create link")}</button></td></tr>`).join("")}</table></div></section>`;
+  const people = U.filter(u => by[u.id] || u.role === "expert");
+  h += `<section class="panel"><h2>${t("Progress per expert")}</h2>` + (people.length ? table(["Name", "Reviewed", "Last review"],
+    people.map(u => [u.name, `${by[u.id]?.length ?? 0} ${t("of")} ${total}`, when(by[u.id]?.map(r => r.received_at).sort().at(-1))])) : `<p class="muted">${t("No reviews yet.")}</p>`) + `</section>`;
+  const J = judged(reviews), rows = [["Humans", J.filter(j => j[1] === "human")], ...MODELS.map(m => [MNAME[m], J.filter(j => j[2] === m)])];
+  const pct = (xs, q) => { const v = xs.map(([r, , , a]) => match(r, a, q)).filter(x => x !== ""), k = v.filter(Boolean).length; return v.length ? `${Math.round(100 * k / v.length)}% (${k}/${v.length})` : "–"; };
+  h += `<section class="panel"><h2>${t("Agreement with experts")}</h2><p class="small muted">${t("admin_match")}</p>` + (J.length ?
+    table(["Answers from", ...QS.map(tl)], rows.map(([l, xs]) => [t(l), ...["q0", "q1", "q2"].map(q => pct(xs, q))])) + `<p><button id="csv">${t("Download CSV")}</button></p>` : `<p class="muted">${t("No reviews yet.")}</p>`) + `</section>`;
+  $("out").innerHTML = h;
+  if ($("csv")) $("csv").onclick = () => csv(J);
+}
+
+function csv(J) {
+  // a cell that starts like a formula would run in Excel; names are typed by strangers
+  const q = v => { v = String(v ?? ""); return `"${(/^[=+\-@\t\r]/.test(v) ? "'" + v : v).replace(/"/g, '""')}"`; };
+  const rows = [["expert", "expert_email", "id", "expert_q0", "expert_q1", "expert_q2", "kind", "answered_by", "q0", "q1", "q2", "q0_match", "q1_match", "q2_match", "received_at"],
+    ...J.map(([r, kind, who, a]) => [r.expert, r.email, r.id, r.q0, r.q1, r.q2, kind, who, a.q0, a.q1, a.q2, match(r, a, "q0"), match(r, a, "q1"), match(r, a, "q2"), r.received_at])];
+  const u = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(q).join(",")).join("\n") + "\n"], {type: "text/csv"}));
+  const l = document.createElement("a"); l.href = u; l.download = "labels_expert.csv"; l.click(); URL.revokeObjectURL(u);
+}
+
+$("out").onchange = async e => {
+  const s = e.target.closest("select[data-id]"); if (!s) return;
+  const u = U.find(x => x.id === s.dataset.id);
+  s.disabled = true; $("msg").textContent = "";
+  try { await post("/api/accounts/role", {id: u.id, role: s.value}); u.role = s.value; } catch (e) { $("msg").textContent = `${t("Could not save")} (${e.message})`; }
+  render();
+};
+$("out").onclick = async e => {
+  const b = e.target.closest("button[data-link]"); if (!b) return;
+  b.disabled = true;
+  try {
+    const {url} = await post("/api/accounts/reset-link", {id: b.dataset.link});
+    $("msg").innerHTML = `${esc(U.find(u => u.id === b.dataset.link).name)}: ${t("admin_link")}<br><input readonly dir="ltr" style="width:100%" value="${esc(url)}">`;
+    $("msg").querySelector("input").select(); window.scrollTo(0, 0);
+  } catch (e) { $("msg").textContent = `${t("Could not save")} (${e.message})`; }
+  b.disabled = false;
+};
+
+Promise.all([load("/api/accounts/users"), load("/api/reviews"), load("/api/answers"), load("data/items.json"), load("/api/auth/get-session")]).then(([u, r, a, i, s]) => {
+  U = u; R = r; items = Object.fromEntries(i.map(x => [x.id, x])); total = new Set(a.map(x => x.id)).size; me = s.user.id;
+  render();
+}).catch(e => $("out").innerHTML = `<p class="muted">${t("Could not load answers")} (${esc(e.message)})</p>`);
+</script></body></html>

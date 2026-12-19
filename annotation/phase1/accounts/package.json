@@ -1,0 +1,12 @@
+{
+  "name": "bzu-accounts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.31"
+  }
+}

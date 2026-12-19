@@ -1,4 +1,4 @@
-// Read JSON records from the private Blob store. Used by api/expert.js, export.mjs and experts.mjs.
+// Read JSON records from the private Blob store. Same file in public_label/api and site/api; a test keeps them equal.
 import { list, get } from '@vercel/blob';
 
 export async function readOne(pathname) {
