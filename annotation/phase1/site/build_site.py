@@ -101,6 +101,7 @@ def main():
     human = [l.strip() for l in open(P1 / "data/human_review_ids.txt") if l.strip()]
     hset = set(human)
     if a.public:
+        write_models(human, lab)
         return build_public(human, texts)
 
     if DIST.exists():
@@ -190,6 +191,14 @@ PUB = P1 / "public_label"
 PUBLIC_FILES = ["i18n.js", "prompt_v1_ar.txt", "robots.txt"]
 
 
+def write_models(human, lab):
+    """Model answers for the expert page. Read only by the API after an ID login; never written to dist."""
+    short = {"q0": "q0_relevance", "q1": "q1_interest", "q2": "q2_framing"}
+    clean = lambda v: "" if v in ("NA", "MISSING") else v
+    json.dump({i: {m: {s: clean(lab[i][f"{m}_{q}"]) for s, q in short.items()} for m in analyze.TEACHERS} for i in human},
+              open(PUB / "api/_models.json", "w", encoding="utf-8"), indent=1)
+
+
 def build_public(human, texts):
     """Public labeling site: the blind 150 texts and guidelines only. No model labels, no arbitration, no Display pages."""
     dist = PUB / "dist"
@@ -198,7 +207,8 @@ def build_public(human, texts):
     dist.mkdir(parents=True)
     for f in PUBLIC_FILES:
         shutil.copy(SITE / "src" / f, dist / f)
-    shutil.copy(PUB / "src/index.html", dist / "index.html")
+    for f in (PUB / "src").iterdir():
+        shutil.copy(f, dist / f.name)
     guide = annotate.load_prompt("v1")[1].split("{article_text}")[0].strip()
     labels = {q: v for q, v in analyze.Q.items()}
     json.dump({"blind": [{"id": i, "text": texts[i]} for i in human], "guide": guide, "labels": labels, "conf": annotate.CONF},

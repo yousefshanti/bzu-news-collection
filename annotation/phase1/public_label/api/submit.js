@@ -8,15 +8,24 @@ const L = allowed.labels;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const NEEDS_Q = ['relevant', 'partly_relevant'];
 
-// Returns the clean record, or a string describing why the input is rejected.
-export function validate(b) {
+// Why the item id or the Q0/Q1/Q2 labels are invalid, or null. Also used by api/expert.js.
+export function labelError(b) {
   if (!b || typeof b !== 'object') return 'body must be a JSON object';
-  if (!UUID.test(b.labeler_id ?? '')) return 'bad labeler_id';
-  if (b.task !== 'blind' || !IDS.has(b.id)) return 'unknown item';
+  if (!IDS.has(b.id)) return 'unknown item';
   if (!L.q0_relevance.includes(b.q0)) return 'bad q0';
   const needs = NEEDS_Q.includes(b.q0);
   const oneOf = (v, opts) => (needs ? opts.includes(v) : v === '');
   if (!oneOf(b.q1, L.q1_interest) || !oneOf(b.q2, L.q2_framing)) return 'bad q1/q2';
+  return null;
+}
+
+// Returns the clean record, or a string describing why the input is rejected.
+export function validate(b) {
+  const error = labelError(b);
+  if (error) return error;
+  if (!UUID.test(b.labeler_id ?? '')) return 'bad labeler_id';
+  if (b.task !== 'blind') return 'unknown item';
+  const needs = NEEDS_Q.includes(b.q0);
   for (const c of [b.q1c, b.q2c]) if (c !== '' && !(needs && allowed.conf.includes(c))) return 'bad confidence';
   if (Number.isNaN(Date.parse(b.saved_at))) return 'bad saved_at';
   return { labeler_id: b.labeler_id, id: b.id, q0: b.q0, q1: b.q1, q1c: b.q1c,

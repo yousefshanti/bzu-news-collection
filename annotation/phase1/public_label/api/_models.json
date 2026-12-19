@@ -1,0 +1,3302 @@
+{
+ "EBGHOG": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "GRXBZW": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  }
+ },
+ "Y4PQ2X": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "82W3FH": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "U82BTR": {
+  "luna": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  }
+ },
+ "Z0AWYB": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "8CJL5Q": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "RU3E7T": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "KEZQJX": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "29MIXX": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "LE8Y9D": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "GCK664": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ },
+ "XQIR64": {
+  "luna": {
+   "q0": "insufficient_text",
+   "q1": "",
+   "q2": ""
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "insufficient_text",
+   "q1": "",
+   "q2": ""
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "1MV3ZJ": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ },
+ "EV4CLT": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "60JAFF": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "EIM5CA": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "K9CS7J": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ },
+ "W3AK0Y": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "8SYED2": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "RMOAQD": {
+  "luna": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "I440SS": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "QDLWXQ": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "L6Y6VM": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ },
+ "I4THV1": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "VJQT7Y": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "ZGTDU9": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "SKK8TI": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "STVMA2": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "LIMLHM": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "8MLWN9": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ },
+ "1GM861": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "lean_palestinian"
+  }
+ },
+ "N58RL5": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "BMEZUA": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  }
+ },
+ "5IRQ9L": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "N3RI6D": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "RKT0D9": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "7P7URI": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "NYR0OM": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "0B0ZHG": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ },
+ "1REQNC": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "I2EKOE": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "N7Q5HD": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "93N2X7": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "GTLL4U": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "3UJQID": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "L7JM1C": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "7GNHOR": {
+  "luna": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "9NCOOE": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "37DJ6W": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "8HUUTT": {
+  "luna": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  }
+ },
+ "9H4GGB": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "82QZ72": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "EVMJVK": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "Y2XXLD": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "lean_palestinian"
+  }
+ },
+ "AFUAVF": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "0XDE3Z": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "SPVPK7": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "QGDGBK": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  }
+ },
+ "75EH3S": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "PJMMGZ": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  }
+ },
+ "WSMU68": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "TK1LQF": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "YM7ALI": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "0Y1FBS": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "HO2J9U": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "IAWTWV": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "insufficient_text",
+   "q1": "",
+   "q2": ""
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  }
+ },
+ "T90ODH": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "G9AGBY": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "F597J6": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "MYLTQ2": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  }
+ },
+ "UDQ5F9": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "lean_palestinian"
+  }
+ },
+ "5KM95V": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "DDDF2G": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "O1ULKD": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "212F0E": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "WE4C78": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "EU1GOR": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "0RWER5": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "K9UN5F": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "X344TX": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "EDOY1J": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  }
+ },
+ "DRT6LU": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "FBBB0Z": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "PC8SNL": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "VLYF66": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "AYXVWW": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "XMTZ66": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "SZV95Q": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "40V02B": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "6N7KSL": {
+  "luna": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  }
+ },
+ "FZVY6S": {
+  "luna": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "GDHBGP": {
+  "luna": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "gemini": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  }
+ },
+ "CYONWW": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "QLP9HS": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "BJIKJ2": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  }
+ },
+ "29WZ24": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "C87L6T": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "9UGCPS": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "5305CL": {
+  "luna": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "gemini": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "deepseek": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "haiku": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  }
+ },
+ "4JXFLT": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "0MB66Z": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "PTSEPO": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ },
+ "FQHU04": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "LZIKLB": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "883G3B": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "DQKXWH": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "93NJR7": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "0ADN1T": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "VVBO6W": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ },
+ "S2PSDK": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ },
+ "PTYJFZ": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "0XPFP7": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "lean_israeli"
+  }
+ },
+ "0XJSTM": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "AEOJUQ": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "S8YOVU": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  }
+ },
+ "H7RQPH": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "IWPZIC": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "9R5PCC": {
+  "luna": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "insufficient_text",
+   "q1": "",
+   "q2": ""
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  }
+ },
+ "BRF59Y": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "partly_relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "lean_israeli"
+  }
+ },
+ "SI05MN": {
+  "luna": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "gemini": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "deepseek": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "haiku": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  }
+ },
+ "TNIRQY": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "AU9QVT": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "HNU7GD": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "WX5M6Q": {
+  "luna": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "gemini": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "deepseek": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "haiku": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  }
+ },
+ "2TBJY3": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "deepseek": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ },
+ "1EEXR1": {
+  "luna": {
+   "q0": "insufficient_text",
+   "q1": "",
+   "q2": ""
+  },
+  "gemini": {
+   "q0": "insufficient_text",
+   "q1": "",
+   "q2": ""
+  },
+  "deepseek": {
+   "q0": "insufficient_text",
+   "q1": "",
+   "q2": ""
+  },
+  "haiku": {
+   "q0": "insufficient_text",
+   "q1": "",
+   "q2": ""
+  }
+ },
+ "VGB01A": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "6CF88F": {
+  "luna": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ },
+ "2ZOA9N": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ },
+ "003XV3": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "2RMF12": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  }
+ },
+ "UZVTAJ": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "TPG7DV": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  }
+ },
+ "78VS5N": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "lean_israeli"
+  }
+ },
+ "6JJ4H9": {
+  "luna": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  },
+  "haiku": {
+   "q0": "not_relevant",
+   "q1": "",
+   "q2": ""
+  }
+ },
+ "EFNU1E": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "5NDD2V": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ },
+ "6KZMRF": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "VZ1NB7": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  }
+ },
+ "ZWYYQE": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "neutral"
+  }
+ },
+ "HY6L5W": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "B8PFXD": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "HA7T7C": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "strong_israeli"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  }
+ },
+ "9PSBC8": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ },
+ "MWPQK0": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "AD0QUV": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "neutral",
+   "q2": "lean_israeli"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "lean_palestinian"
+  }
+ },
+ "1O6UTG": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "israeli_side",
+   "q2": "lean_israeli"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "neutral",
+   "q2": "neutral"
+  }
+ },
+ "SR9USR": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "strong_palestinian"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  }
+ },
+ "4006C3": {
+  "luna": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "gemini": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  },
+  "deepseek": {
+   "q0": "relevant",
+   "q1": "palestinian_side",
+   "q2": "lean_palestinian"
+  },
+  "haiku": {
+   "q0": "partly_relevant",
+   "q1": "palestinian_side",
+   "q2": "neutral"
+  }
+ }
+}

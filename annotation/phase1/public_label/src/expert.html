@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#f6f5f2"><title>تقييم الخبراء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<link rel="stylesheet" href="pub.css"></head>
+<body>
+<header><div class="bar"><h1 data-t="exp_title"></h1><span class="count" id="count"></span><span id="langsw"></span></div>
+<div class="progress"><i id="prog" style="width:0"></i></div></header>
+<div class="wrap">
+  <form id="login" class="card login" hidden>
+    <label for="eid" data-t="exp_id"></label>
+    <input id="eid" dir="ltr" autocomplete="username" autocapitalize="characters" spellcheck="false" required aria-describedby="lerr">
+    <button class="primary" id="enter" data-t="exp_enter"></button>
+    <p class="err" id="lerr" role="alert"></p>
+  </form>
+  <div id="work" hidden>
+    <p class="intro"><b id="who"></b> · <a href="#" id="out" data-t="exp_out"></a><br><span data-t="exp_intro"></span></p>
+    <details class="guide"><summary data-t="pub_guide"></summary><pre id="guide"></pre></details>
+    <div id="item"></div>
+  </div>
+</div>
+<footer id="foot" hidden><div class="actions"><span class="state" id="state" role="status"></span>
+  <button id="prev" data-t="pub_prev"></button><button id="save" class="primary" data-t="pub_save"></button></div></footer>
+<script>self.DEFAULT_LANG = "ar";</script>
+<script src="i18n.js"></script>
+<script src="pub.js"></script>
+<script>
+Object.assign(AR, {
+  exp_title: "تقييم الخبراء", exp_id: "رقم الخبير (ID)", exp_enter: "دخول", exp_out: "تسجيل الخروج",
+  exp_intro: "اقرأ الخبر، ثم اختر لكل سؤال الإجابة الأدق برأيك. تظهر على كل خيار إجابات البشر وإجابات النماذج التي اختارته. إن لم تكن أي إجابة منها دقيقة، فاختر الإجابة الصحيحة من باقي الخيارات.",
+  exp_bad: "رقم الخبير غير صحيح.", exp_net: "تعذّر الاتصال. لم يُحفظ شيء، حاول مرة أخرى.", exp_saved: "✓ تم الحفظ",
+  exp_done: "قيّمت كل الأخبار. يمكنك الرجوع لتعديل أي تقييم.", exp_none: "لا توجد أخبار للتقييم بعد.", pub_human: "بشر", pub_model: "نموذج",
+});
+Object.assign(EN, {
+  exp_title: "Expert review", exp_id: "Expert ID", exp_enter: "Enter", exp_out: "Sign out",
+  exp_intro: "Read the article, then pick the most accurate answer to each question. Each option shows the human and model answers that chose it. If none of them is accurate, pick the correct answer from the other options.",
+  exp_bad: "This expert ID is not valid.", exp_net: "Could not connect. Nothing was saved; try again.", exp_saved: "✓ Saved",
+  exp_done: "You reviewed every article. You can go back to change any review.", exp_none: "No articles to review yet.", pub_human: "Human", pub_model: "Model",
+});
+applyLang();
+document.title = t("exp_title");
+$("langsw").innerHTML = langSwitch();
+
+const KEY = "bzu_expert_id";
+let id = "", D, E, pos = 0;
+const remember = v => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {} };
+const api = body => fetch("/api/expert", {headers: {"x-expert-id": id, "content-type": "application/json"}, ...(body && {method: "POST", body: JSON.stringify(body)})});
+
+function showLogin(msg = "") {
+  $("login").hidden = false; $("work").hidden = $("foot").hidden = true;
+  $("count").textContent = ""; $("prog").style.width = 0; $("lerr").textContent = msg; $("eid").focus();
+}
+
+async function enter(v) {
+  id = v.replace(/[^a-z0-9]/gi, "").toUpperCase();
+  $("enter").disabled = true;
+  try {
+    const r = await api();
+    if (r.status === 401) { remember(""); return showLogin(t("exp_bad")); }
+    if (!r.ok) throw new Error(r.status);
+    E = await r.json();
+    D ||= await fetch("data.json").then(r => r.json());
+  } catch (e) { $("eid").value = id; return showLogin(t("exp_net")); } finally { $("enter").disabled = false; }
+  remember(id);
+  $("login").hidden = true; $("work").hidden = $("foot").hidden = false;
+  $("who").textContent = E.name;
+  guide();
+  const text = Object.fromEntries(D.blind.map(x => [x.id, x.text]));
+  E.items.forEach(x => x.text = text[x.id]);
+  const first = E.items.findIndex(x => !E.reviews[x.id]);
+  pos = first < 0 ? E.items.length : first;
+  render();
+}
+
+function guide() {
+  $("guide").textContent = D.guide; $("guide").dir = "ltr";
+  if (LANG === "ar") fetch("prompt_v1_ar.txt").then(r => r.text()).then(ar => {
+    $("guide").dir = "rtl";
+    $("guide").textContent = ar.slice(ar.indexOf("<المهمة>"), ar.indexOf("<المُخرَج>")).trim();
+  }).catch(() => {});
+}
+
+function render() {
+  const N = E.items.length, n = E.items.filter(x => E.reviews[x.id]).length, it = E.items[pos];
+  $("count").textContent = `✓ ${n} ${t("of")} ${N}`;
+  $("prog").style.width = `${N ? 100 * n / N : 0}%`;
+  $("prev").disabled = pos === 0; $("save").disabled = !it;
+  $("state").textContent = it && E.reviews[it.id] ? t("exp_saved") : "";
+  window.scrollTo(0, 0);
+  if (!it) { $("item").innerHTML = `<div class="card done"><h2>${N ? t("pub_done") : ""}</h2><p>${t(N ? "exp_done" : "exp_none")}</p></div>`; return; }
+  const a = E.reviews[it.id] || {}, votes = q => ({human: it.human[q], model: it.model[q]});
+  const q = (k, list, cls) => `<div class="card q"><h2 id="h_${k}">${t("pub_" + k)}</h2><p class="hint">${t(`pub_${k}h`)}</p><div role="radiogroup" aria-labelledby="h_${k}">${opts(k, list, a[k], cls, votes(k))}</div></div>`;
+  $("item").innerHTML = `<div class="card article" dir="auto">${esc(it.text)}</div>
+    <form id="f">${q("q0", D.labels.q0_relevance)}
+      <div id="more">${q("q1", D.labels.q1_interest, "stack")}${q("q2", D.labels.q2_framing, "scale")}</div>
+      <p class="err" id="err" role="alert"></p></form>`;
+  const f = $("f"), more = () => $("more").hidden = !NEEDS.includes(new FormData(f).get("q0"));
+  f.onchange = () => { more(); $("err").textContent = ""; $("state").textContent = ""; };
+  more();
+}
+
+async function save() {
+  const fd = new FormData($("f")), v = k => fd.get(k) || "", needs = NEEDS.includes(v("q0"));
+  if (!v("q0") || (needs && (!v("q1") || !v("q2")))) { $("err").textContent = t("pub_need"); return; }
+  const item = E.items[pos].id, rev = {q0: v("q0"), q1: needs ? v("q1") : "", q2: needs ? v("q2") : ""};
+  $("save").disabled = $("prev").disabled = true;
+  try {
+    const r = await api({id: item, ...rev});
+    if (r.status === 401) { remember(""); return showLogin(t("exp_bad")); }
+    if (!r.ok) throw new Error(r.status);
+  } catch (e) { $("err").textContent = t("exp_net"); $("save").disabled = false; $("prev").disabled = pos === 0; return; }
+  E.reviews[item] = rev;
+  pos++; render();
+}
+
+$("login").onsubmit = e => { e.preventDefault(); enter($("eid").value); };
+$("out").onclick = e => { e.preventDefault(); remember(""); $("eid").value = ""; showLogin(); };
+$("save").onclick = save;
+$("prev").onclick = () => { pos--; render(); };
+let saved = ""; try { saved = localStorage.getItem(KEY) || ""; } catch (e) {}
+saved ? enter(saved) : showLogin();
+</script></body></html>

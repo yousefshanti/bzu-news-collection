@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { validate } from './api/submit.js';
+import { GET, POST, tally } from './api/expert.js';
+import models from './api/_models.json' with { type: 'json' };
 import allowed from './api/_allowed.json' with { type: 'json' };
 
 const ok = { labeler_id: '123e4567-e89b-42d3-a456-426614174000', task: 'blind', id: allowed.ids[0],
@@ -21,5 +23,20 @@ test('public build has only the blind texts', () => {
   assert.equal(d.blind.length, allowed.ids.length);
   assert.deepEqual(Object.keys(d).sort(), ['blind', 'conf', 'guide', 'labels']);
   assert.deepEqual(Object.keys(d.blind[0]).sort(), ['id', 'text']);
-  assert.deepEqual(readdirSync('dist').sort(), ['data.json', 'i18n.js', 'index.html', 'prompt_v1_ar.txt', 'robots.txt']);
+  assert.deepEqual(readdirSync('dist').sort(), ['data.json', 'expert.html', 'i18n.js', 'index.html',
+    'prompt_v1_ar.txt', 'pub.css', 'pub.js', 'robots.txt']);
+});
+test('expert API refuses a missing or malformed ID', async () => {
+  for (const id of ['', 'x', '../../AB', 'ABCDEFG0']) {
+    const headers = { 'x-expert-id': id };
+    assert.equal((await GET(new Request('http://x/', { headers }))).status, 401);
+    assert.equal((await POST(new Request('http://x/', { method: 'POST', headers, body: '{}' }))).status, 401);
+  }
+});
+test('tally counts labels and skips empty answers', () =>
+  assert.deepEqual(tally([{ q0: 'relevant', q1: 'neutral', q2: 'neutral' }, { q0: 'not_relevant', q1: '', q2: '' }]),
+    { q0: { relevant: 1, not_relevant: 1 }, q1: { neutral: 1 }, q2: { neutral: 1 } }));
+test('every blind item has the 4 model answers', () => {
+  assert.deepEqual(Object.keys(models).sort(), [...allowed.ids].sort());
+  for (const m of Object.values(models)) assert.equal(Object.keys(m).length, 4);
 });
