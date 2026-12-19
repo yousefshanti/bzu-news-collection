@@ -73,7 +73,7 @@ const AR = {
   "Name": "الاسم", "Email": "البريد الإلكتروني", "Sign-in method": "طريقة الدخول", "Joined": "تاريخ التسجيل", "Role": "الصلاحية", "Password link": "رابط كلمة المرور", "Create link": "إنشاء رابط",
   expert: "خبير", admin: "مشرف", blocked: "محظور", "Reviewed": "قيّم", "Last review": "آخر تقييم", "Agreement with experts": "التوافق مع الخبراء",
   "Answers from": "مصدر الإجابة", "Humans": "البشر", "No reviews yet.": "لا توجد تقييمات بعد.", "Email and password": "بريد وكلمة مرور", "Copied": "تم النسخ", "Could not save": "تعذّر الحفظ",
-  admin_accounts: "يمكن لأي شخص إنشاء حساب، ويصبح خبيراً مباشرة. الخبير يدخل صفحة تقييم الخبراء فقط، والمشرف يدخل لوحة المعلومات أيضاً. حظر الحساب يستبعد تقييماته من النتائج. البريد في حسابات كلمة المرور غير مؤكَّد: تأكد من صاحب الحساب قبل جعله مشرفاً.",
+  admin_accounts: "يمكن لأي شخص إنشاء حساب، ويصبح خبيراً مباشرة. الخبير يدخل صفحة تقييم الخبراء فقط، والمشرف يدخل صفحة الإدارة هذه أيضاً. حظر الحساب يستبعد تقييماته من النتائج. البريد في حسابات كلمة المرور غير مؤكَّد: تأكد من صاحب الحساب قبل جعله مشرفاً.",
   admin_match: "نسبة الإجابات التي تطابق اختيار الخبير (المطابقة / الكل). تُحسب كل إجابة بشرية على حدة، ولا تُحتسب تقييمات الحسابات المحظورة.", admin_link: "أرسل هذا الرابط لصاحب الحساب فقط. يعمل مرة واحدة خلال ٢٤ ساعة:",
   // prompt
   "Prompt": "التعليمات", "Annotation prompt (v1)": "تعليمات التوسيم (v1)", "Side by side": "جنباً إلى جنب",
@@ -82,7 +82,7 @@ const AR = {
   "Item": "مادة", "Model answers compared": "مقارنة إجابات النماذج", "Highlight evidence from": "إبراز أدلة", "Reasoning and evidence": "التعليل والأدلة",
   "not exact": "غير مطابق حرفياً", "keys_hint": "استخدم مفاتيح الأسهم للتنقل",
 };
-const EN = {admin_accounts: "Anyone can create an account and is an expert at once. An expert can open only the expert review page; an admin can also open this dashboard. Blocking an account leaves its reviews out of the results. Emails of password accounts are not verified: make sure you know who it is before making someone an admin.",
+const EN = {admin_accounts: "Anyone can create an account and is an expert at once. An expert can open only the expert review page; an admin can also open this admin page. Blocking an account leaves its reviews out of the results. Emails of password accounts are not verified: make sure you know who it is before making someone an admin.",
   admin_match: "Share of answers that match the expert's choice (matching / all). Each human answer counts separately; reviews by blocked accounts are left out.", admin_link: "Send this link only to the account's owner. It works once, within 24 hours:",
   kappa_note: "Kappa: 1 = perfect agreement, 0 = chance level. Q1 and Q2 use items where all 4 models gave a label.",
   q2dist_note: "Shares of the items each model labelled on Q2.", arb_note: "An item is a candidate when the 4 models disagree on at least one question. Arbitration has not been run.",

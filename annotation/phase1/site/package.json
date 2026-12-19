@@ -3,8 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@vercel/blob": "^2.9.0",
-    "@vercel/functions": "^4.0.5"
+    "@vercel/blob": "^2.9.0"
   },
   "scripts": {
     "test": "node --test"

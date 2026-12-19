@@ -1,13 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Admin</title><link rel="stylesheet" href="style.css"></head>
+<meta name="robots" content="noindex, nofollow"><title>Admin</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="login.css"></head>
 <body><header></header><main>
+<div id="gate"></div>
+<div id="page" hidden>
 <h1 data-t="Admin">Admin</h1>
+<p><button id="signout" data-t="Sign out">Sign out</button></p>
 <p id="msg" role="status"></p>
 <div id="out"><p class="muted" data-t="Loading…">Loading…</p></div>
+</div>
 </main>
 <script src="i18n.js"></script>
 <script src="common.js"></script>
+<script src="login.js"></script>
 <script>
 nav("admin.html");
 applyLang();
@@ -73,8 +78,12 @@ $("out").onclick = async e => {
   b.disabled = false;
 };
 
-Promise.all([load("/api/accounts/users"), load("/api/reviews"), load("/api/answers"), load("data/items.json"), load("/api/auth/get-session")]).then(([u, r, a, i, s]) => {
-  U = u; R = r; items = Object.fromEntries(i.map(x => [x.id, x])); total = new Set(a.map(x => x.id)).size; me = s.user.id;
-  render();
-}).catch(e => $("out").innerHTML = `<p class="muted">${t("Could not load answers")} (${esc(e.message)})</p>`);
+$("signout").onclick = signOut;
+accountGate($("gate"), ["admin"], user => {
+  $("page").hidden = false;
+  Promise.all(["/api/accounts/users", "/api/reviews", "/api/answers", "data/items.json"].map(load)).then(([u, r, a, i]) => {
+    U = u; R = r; items = Object.fromEntries(i.map(x => [x.id, x])); total = new Set(a.map(x => x.id)).size; me = user.id;
+    render();
+  }).catch(e => $("out").innerHTML = `<p class="muted">${t("Could not load answers")} (${esc(e.message)})</p>`);
+});
 </script></body></html>

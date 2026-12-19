@@ -5,7 +5,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { betterAuth } from 'better-auth';
 import { getMigrations } from 'better-auth/db/migration';
 
-// expert: expert page (every new account). admin: expert page + dashboard. blocked: nothing.
+// expert: expert page (every new account). admin: expert page + admin page. blocked: nothing.
 export const ROLES = ['expert', 'admin', 'blocked'];
 
 // sites: allowed hosts, the expert page host first. Returns {handler(request), setRole}.
